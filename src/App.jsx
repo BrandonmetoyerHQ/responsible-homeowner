@@ -866,9 +866,59 @@ export default function App() {
   const [showPropDropdown, setShowPropDropdown] = useState(false);
   const [showInstallBanner, setShowInstallBanner] = useState(true);
 
-  // Dual-Score Engine: Rolling 0-100 Grade + Uncapped Lifetime XP & Streak
-  const [homeXp, setHomeXp] = useState(14250);
-  const [streakWeeks, setStreakWeeks] = useState(28);
+  // Dual-Score Engine: Rolling 0-100 Grade + Uncapped Lifetime XP & Streak (Zeroed Baseline)
+  const [homeXp, setHomeXp] = useState(0);
+  const [streakWeeks, setStreakWeeks] = useState(0);
+
+  // User Overrides, Separate Researched Homes & First-Click Tips
+  const [homeOverrides, setHomeOverrides] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('rh_home_overrides')) || {
+        estimatedValue: null,
+        mortgageBalance: null,
+        yearBuilt: null,
+      };
+    } catch {
+      return { estimatedValue: null, mortgageBalance: null, yearBuilt: null };
+    }
+  });
+
+  const [researchedHomes, setResearchedHomes] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('rh_researched_homes')) || [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [showResearchDrawer, setShowResearchDrawer] = useState(false);
+
+  const [seenTips, setSeenTips] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('rh_seen_tips')) || {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('rh_home_overrides', JSON.stringify(homeOverrides));
+  }, [homeOverrides]);
+
+  useEffect(() => {
+    localStorage.setItem('rh_researched_homes', JSON.stringify(researchedHomes));
+  }, [researchedHomes]);
+
+  useEffect(() => {
+    localStorage.setItem('rh_seen_tips', JSON.stringify(seenTips));
+  }, [seenTips]);
+
+  const triggerFirstClickTip = (tipKey, message, isReadyForTip = true) => {
+    // Only surface micro-tips after user is signed in and on the Pulse screen
+    if (!isReadyForTip || activeTab !== 'pulse' || seenTips[tipKey]) return;
+    setSeenTips((prev) => ({ ...prev, [tipKey]: true }));
+    alert(message);
+  };
   const [dailyPulseIdx, setDailyPulseIdx] = useState(0);
   const [leadClicks, setLeadClicks] = useState(19);
   const [votedPostIds, setVotedPostIds] = useState([]);
@@ -1030,18 +1080,33 @@ export default function App() {
     [properties, selectedPropId]
   );
 
-  const estimatedEquity = Math.max(0, currentProperty.estimatedValue - currentProperty.loanBalance);
+  const effectiveMetrics = useMemo(
+    () =>
+      getEffectiveHomeMetrics({
+        publicRecord: { estimatedValue: currentProperty.estimatedValue },
+        overrides: {
+          estimatedValue: homeOverrides.estimatedValue,
+          mortgageBalance:
+            homeOverrides.mortgageBalance !== null && homeOverrides.mortgageBalance !== ''
+              ? Number(homeOverrides.mortgageBalance)
+              : currentProperty.loanBalance,
+        },
+      }),
+    [currentProperty, homeOverrides]
+  );
+
+  const estimatedEquity = effectiveMetrics.equity ?? 0;
+  const isUnderwater = effectiveMetrics.isUnderwater;
 
   // Sync calculators when property switches
   useEffect(() => {
-    setTradeInEstValue(currentProperty.estimatedValue);
+    setTradeInEstValue(effectiveMetrics.effectiveValue);
     setHomeA((prev) => ({
       ...prev,
-      price: currentProperty.estimatedValue,
+      price: effectiveMetrics.effectiveValue,
       county: currentProperty.county
     }));
-  }, [currentProperty]);
-
+  }, [currentProperty, effectiveMetrics.effectiveValue]);
   // --- TRADE-IN (INSTANT CASH OFFER) VS FULL RETAIL LISTING MATH ---
   const tradeInComparison = useMemo(() => {
     const cashGrossOffer = Math.round(tradeInEstValue * 0.875);
@@ -2932,50 +2997,119 @@ export default function App() {
               )}
 
               {costMode === 'next' && (
-                <div className={`rounded-[24px] p-6 space-y-5 ${ui.card}`}>
-                  <h3 className={ui.label}>Sell &amp; Roll Equity Into Next Home</h3>
-                  <div className={`grid grid-cols-2 rounded-2xl divide-x ${ui.nested} ${isLight ? 'divide-slate-200/80' : 'divide-white/10'}`}>
-                    <div className="p-4">
-                      <p className={`text-[11px] ${ui.muted}`}>Est. Net Proceeds</p>
-                      <p className={`text-[20px] font-semibold tabular-nums tracking-tight mt-1 ${ui.emerald}`}>
-                        {formatCurrency(nextPurchaseMetrics.netProceeds)}
-                      </p>
+                <div className="space-y-5">
+                  <div className={`rounded-[24px] p-6 space-y-5 ${ui.card}`}>
+                    <h3 className={ui.label}>Sell &amp; Roll Equity Into Next Home</h3>
+                    <div className={`grid grid-cols-2 rounded-2xl divide-x ${ui.nested} ${isLight ? 'divide-slate-200/80' : 'divide-white/10'}`}>
+                      <div className="p-4">
+                        <p className={`text-[11px] ${ui.muted}`}>Est. Net Proceeds</p>
+                        <p className={`text-[20px] font-semibold tabular-nums tracking-tight mt-1 ${isUnderwater ? 'text-amber-500' : ui.emerald}`}>
+                          {formatCurrency(nextPurchaseMetrics.netProceeds)}
+                        </p>
+                      </div>
+                      <div className="p-4">
+                        <p className={`text-[11px] ${ui.muted}`}>Est. New Payment</p>
+                        <p className={`text-[20px] font-semibold tabular-nums tracking-tight mt-1 ${ui.text}`}>
+                          {formatCurrency(nextPurchaseMetrics.total)}
+                          <span className={`text-[11px] font-normal ${ui.muted}`}>/mo</span>
+                        </p>
+                      </div>
                     </div>
-                    <div className="p-4">
-                      <p className={`text-[11px] ${ui.muted}`}>Est. New Payment</p>
-                      <p className={`text-[20px] font-semibold tabular-nums tracking-tight mt-1 ${ui.text}`}>
-                        {formatCurrency(nextPurchaseMetrics.total)}
-                        <span className={`text-[11px] font-normal ${ui.muted}`}>/mo</span>
-                      </p>
+
+                    <div className={`rounded-2xl p-4 space-y-3 border ${ui.nested}`}>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`text-[12px] font-semibold ${ui.text}`}>
+                          Manual Home Value &amp; Mortgage Override
+                        </span>
+                        {(homeOverrides.estimatedValue !== null || homeOverrides.mortgageBalance !== null) && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setHomeOverrides((prev) => ({
+                                ...prev,
+                                estimatedValue: null,
+                                mortgageBalance: null,
+                              }))
+                            }
+                            className={`text-[11px] font-medium underline cursor-pointer ${ui.muted}`}
+                          >
+                            Reset to Public Record
+                          </button>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label className={`block text-[11px] ${ui.muted}`}>
+                          Current Home Value ($)
+                          <input
+                            type="number"
+                            value={homeOverrides.estimatedValue ?? effectiveMetrics.effectiveValue}
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              setHomeOverrides((prev) => ({
+                                ...prev,
+                                estimatedValue: raw === '' ? null : Number(raw),
+                              }));
+                            }}
+                            className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
+                          />
+                        </label>
+                        <label className={`block text-[11px] ${ui.muted}`}>
+                          Remaining Mortgage Balance ($)
+                          <input
+                            type="number"
+                            value={homeOverrides.mortgageBalance ?? effectiveMetrics.mortgageBalance}
+                            onChange={(e) => {
+                              const raw = e.target.value;
+                              setHomeOverrides((prev) => ({
+                                ...prev,
+                                mortgageBalance: raw === '' ? null : Number(raw),
+                              }));
+                            }}
+                            className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
+                          />
+                        </label>
+                      </div>
                     </div>
+
+                    {isUnderwater && (
+                      <div className="rounded-2xl p-4 border border-amber-500/40 bg-amber-500/10 space-y-2">
+                        <p className="text-[12px] font-semibold text-amber-500">
+                          Negative Equity Detected ({formatCurrency(estimatedEquity)})
+                        </p>
+                        <p className={`text-[12px] leading-relaxed ${ui.text2}`}>
+                          Your remaining payoff exceeds the current estimated home value. Closing costs and selling fees may require cash at closing or a delayed-sale plan unless you wait for appreciation or pay down principal.
+                        </p>
+                      </div>
+                    )}
+
+                    <label className={`block text-[12px] tabular-nums ${ui.text2}`}>
+                      Target Next Home Price:{' '}
+                      <span className={`font-semibold ${ui.text}`}>{formatCurrency(nextPlan.targetPrice)}</span>
+                      <input
+                        type="range"
+                        min="450000"
+                        max="1300000"
+                        step="10000"
+                        value={nextPlan.targetPrice}
+                        onChange={(e) => setNextPlan({ ...nextPlan, targetPrice: Number(e.target.value) })}
+                        className={`w-full mt-2 cursor-pointer ${ui.range}`}
+                      />
+                    </label>
+                    <button
+                      onClick={() =>
+                        openConciergeModal(
+                          'Model Move-Up Scenario',
+                          activeAgent.roleLine2,
+                          `Hi ${activeAgent.name}, please run a custom net sheet to roll ${formatCurrency(
+                            nextPurchaseMetrics.netProceeds
+                          )} equity into a ${formatCurrency(nextPlan.targetPrice)} home.`
+                        )
+                      }
+                      className={`w-full py-3.5 rounded-2xl font-semibold text-[13px] cursor-pointer transition ${ui.cta}`}
+                    >
+                      Run Custom Move-Up Sheet w/ {activeAgent.name}
+                    </button>
                   </div>
-                  <label className={`block text-[12px] tabular-nums ${ui.text2}`}>
-                    Target Next Home Price:{' '}
-                    <span className={`font-semibold ${ui.text}`}>{formatCurrency(nextPlan.targetPrice)}</span>
-                    <input
-                      type="range"
-                      min="450000"
-                      max="1300000"
-                      step="10000"
-                      value={nextPlan.targetPrice}
-                      onChange={(e) => setNextPlan({ ...nextPlan, targetPrice: Number(e.target.value) })}
-                      className={`w-full mt-2 cursor-pointer ${ui.range}`}
-                    />
-                  </label>
-                  <button
-                    onClick={() =>
-                      openConciergeModal(
-                        'Model Move-Up Scenario',
-                        activeAgent.roleLine2,
-                        `Hi ${activeAgent.name}, please run a custom net sheet to roll ${formatCurrency(
-                          nextPurchaseMetrics.netProceeds
-                        )} equity into a ${formatCurrency(nextPlan.targetPrice)} home.`
-                      )
-                    }
-                    className={`w-full py-3.5 rounded-2xl font-semibold text-[13px] cursor-pointer transition ${ui.cta}`}
-                  >
-                    Run Custom Move-Up Sheet w/ {activeAgent.name}
-                  </button>
                 </div>
               )}
             </div>
@@ -3797,7 +3931,7 @@ export default function App() {
           </div>
         )}
 
-        {/* MODAL: RESPA / AfBA & LEGAL DISCLOSURES DRAWER */}
+{/* MODAL: RESPA / AfBA & LEGAL DISCLOSURES DRAWER */}
         {showLegalDrawer && (
           <div className={`absolute inset-0 ${ui.overlay} z-50 flex items-end justify-center p-3 rh-overlay`}>
             <div className={`w-full max-h-[85%] overflow-y-auto rounded-[28px] p-6 space-y-4 text-left rh-sheet-up ${ui.sheet}`}>
@@ -3851,6 +3985,48 @@ export default function App() {
                 className={`w-full py-3.5 rounded-2xl font-semibold text-[13px] cursor-pointer transition ${ui.ink}`}
               >
                 Acknowledge & Close
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL: RESEARCHED HOMES DRAWER */}
+        {showResearchDrawer && (
+          <div className={`absolute inset-0 ${ui.overlay} z-50 flex items-end justify-center p-3 rh-overlay`}>
+            <div className={`w-full max-h-[85%] overflow-y-auto rounded-[28px] p-6 space-y-4 text-left rh-sheet-up ${ui.sheet}`}>
+              <div className={`flex items-center justify-between border-b ${ui.divider} pb-3`}>
+                <h3 className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${ui.text}`}>
+                  Researched Homes ({researchedHomes.length})
+                </h3>
+                <button onClick={() => setShowResearchDrawer(false)} className={`${ui.closeBtn} cursor-pointer`}>
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              {researchedHomes.length === 0 ? (
+                <p className={`text-[12px] leading-relaxed ${ui.text2}`}>
+                  No separate researched properties saved yet. Look up an address in the Research tab to save homes here without altering your active home profile.
+                </p>
+              ) : (
+                <div className="space-y-2.5">
+                  {researchedHomes.map((item, idx) => (
+                    <div key={item.id || idx} className={`rounded-2xl p-3.5 border ${ui.nested}`}>
+                      <p className={`text-[13px] font-semibold ${ui.text}`}>
+                        {item.address || 'Saved Property'}
+                      </p>
+                      {item.estimatedValue && (
+                        <p className={`text-[12px] tabular-nums mt-0.5 ${ui.text2}`}>
+                          Est. Value: {formatCurrency(item.estimatedValue)}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+              <button
+                onClick={() => setShowResearchDrawer(false)}
+                className={`w-full py-3.5 rounded-2xl font-semibold text-[13px] cursor-pointer transition ${ui.ink}`}
+              >
+                Close
               </button>
             </div>
           </div>
