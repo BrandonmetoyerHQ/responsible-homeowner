@@ -988,15 +988,9 @@ export default function App() {
   const [costMode, setCostMode] = useState('compare');
   const [tradeInEstValue, setTradeInEstValue] = useState(INITIAL_PROPERTIES[0].estimatedValue);
 
-  const dailyPulseItems = [
-    { badge: 'Local Market Win', text: 'Aurora 80018 median home values edged up +0.4% this month.' },
-    { badge: 'Protective Alert', text: 'Clear NOAA hail radar within 3 miles — roof looks protected.' },
-    { badge: '6-Mo Pre-Failure Watch', text: 'Set aside ~$115/mo toward your 2021–2023 appliance reserve.' }
-];
-
   const [homeA, setHomeA] = useState({
     label: 'Home A (Current Home)',
-    price: effectiveMetrics.effectiveValue,
+    price: currentProperty.estimatedValue,
     downPct: 20,
     rate: 6.125,
     county: 'Arapahoe',
