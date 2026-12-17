@@ -71,6 +71,10 @@ import {
   KeyRound
 } from 'lucide-react';
 
+function InstallPrompt() {
+  // ...all the InstallPrompt code...
+}
+
 // --- AGENT PROFILES (MULTI-TENANT WHITE-LABEL SAAS PREVIEW) ---
 const AGENT_PROFILES = {
   brandon: {
