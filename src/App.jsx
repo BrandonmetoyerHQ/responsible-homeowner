@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { InstallPrompt } from './InstallPrompt';
 import {
   Home,
   Calculator,
@@ -3677,6 +3678,11 @@ export default function App() {
         )}
           </>
         )}
+        <InstallPrompt />
+    </div>
+  </div>
+);
+}
       </div>
     </div>
   );
