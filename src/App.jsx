@@ -1,6 +1,9 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Home,
+  Key,
+  Share,
+  PlusSquare,
   Calculator,
   FolderLock,
   BookUser,
