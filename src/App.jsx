@@ -1074,7 +1074,16 @@ export default function App() {
     [properties, selectedPropId]
   );
 
-
+  const effectiveMetrics = useMemo(
+    () =>
+      getEffectiveHomeMetrics({
+        ...currentProperty,
+        overrides: {
+          ...currentProperty?.overrides,
+          estimatedValue: homeOverrides.estimatedValue,
+          mortgageBalance: homeOverrides.mortgageBalance,
+        },
+      }),
     [currentProperty, homeOverrides.estimatedValue, homeOverrides.mortgageBalance]
   );
 
