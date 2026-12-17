@@ -1,5 +1,4 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { InstallPrompt } from './InstallPrompt.jsx';
 import {
   Home,
   Calculator,
