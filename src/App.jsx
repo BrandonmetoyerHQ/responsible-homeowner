@@ -1,3 +1,9 @@
+window.addEventListener('error', (e) => {
+  document.body.innerHTML = `<pre style="color:red;padding:20px;white-space:pre-wrap;font-size:14px;">ERROR: ${e.message}\n${e.filename}:${e.lineno}</pre>`;
+});
+window.addEventListener('unhandledrejection', (e) => {
+  document.body.innerHTML = `<pre style="color:red;padding:20px;white-space:pre-wrap;font-size:14px;">PROMISE ERROR: ${e.reason}</pre>`;
+});
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Home,
@@ -1074,18 +1080,7 @@ export default function App() {
     [properties, selectedPropId]
   );
 
-  const effectiveMetrics = useMemo(
-    () =>
-      getEffectiveHomeMetrics({
-        publicRecord: { estimatedValue: currentProperty.estimatedValue },
-        overrides: {
-          estimatedValue: homeOverrides.estimatedValue,
-          mortgageBalance:
-            homeOverrides.mortgageBalance !== null && homeOverrides.mortgageBalance !== ''
-              ? Number(homeOverrides.mortgageBalance)
-              : currentProperty.loanBalance,
-        },
-      }),
+
     [currentProperty, homeOverrides.estimatedValue, homeOverrides.mortgageBalance]
   );
 
