@@ -3058,7 +3058,28 @@ export default function App() {
                       <div className="flex items-center justify-between gap-2">
                         <span className={`text-[12px] font-semibold ${ui.text}`}>
                           Manual Home Value &amp; Mortgage Override
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        </span>
+                        {(homeOverrides.estimatedValue !== null || homeOverrides.mortgageBalance !== null) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setHomeOverrides((prev) => ({
+                                ...prev,
+                                estimatedValue: null,
+                                mortgageBalance: null,
+                              }));
+                              setHomeA((prev) => ({
+                                ...prev,
+                                price: currentProperty.estimatedValue,
+                              }));
+                            }}
+                            className={`text-[11px] font-medium underline cursor-pointer ${ui.muted}`}
+                          >
+                            Reset to Public Record
+                          </button>
+                        )}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <label className={`block text-[11px] ${ui.muted}`}>
                           Current Home Value ($)
                           <input
@@ -3071,6 +3092,7 @@ export default function App() {
                               setHomeOverrides((prev) => ({
                                 ...prev,
                                 estimatedValue: nextVal,
+                              }));
                               setHomeA((prev) => ({
                                 ...prev,
                                 price: nextVal ?? currentProperty.estimatedValue,
@@ -3091,6 +3113,8 @@ export default function App() {
                                 mortgageBalance: raw === '' ? null : Number(raw),
                               }));
                             }}
+                            className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
+                          />
                             className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
                           />
                         </label>
