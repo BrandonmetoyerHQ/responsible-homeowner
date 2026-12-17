@@ -3071,24 +3071,11 @@ export default function App() {
                               setHomeOverrides((prev) => ({
                                 ...prev,
                                 estimatedValue: nextVal,
-                              }));
                               setHomeA((prev) => ({
                                 ...prev,
                                 price: nextVal ?? currentProperty.estimatedValue,
                               }));
                             }}
-                            className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
-                          />
-                        </label>
-                      </div>
-                              setHomeA((prev) => ({
-                                ...prev,
-                                price: nextVal ?? currentProperty.estimatedValue,
-                              }));
-                            }}
-                            className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
-                          />
-                        </label>
                             className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
                           />
                         </label>
