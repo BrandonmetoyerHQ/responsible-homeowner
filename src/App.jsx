@@ -1,9 +1,3 @@
-window.addEventListener('error', (e) => {
-  document.body.innerHTML = `<pre style="color:red;padding:20px;white-space:pre-wrap;font-size:14px;">ERROR: ${e.message}\n${e.filename}:${e.lineno}</pre>`;
-});
-window.addEventListener('unhandledrejection', (e) => {
-  document.body.innerHTML = `<pre style="color:red;padding:20px;white-space:pre-wrap;font-size:14px;">PROMISE ERROR: ${e.reason}</pre>`;
-});
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Home,
@@ -76,6 +70,12 @@ import {
   Lock,
   KeyRound
 } from 'lucide-react';
+window.addEventListener('error', (e) => {
+  document.body.innerHTML = `<pre style="color:red;padding:20px;white-space:pre-wrap;font-size:14px;">ERROR: ${e.message}\n${e.filename}:${e.lineno}</pre>`;
+});
+window.addEventListener('unhandledrejection', (e) => {
+  document.body.innerHTML = `<pre style="color:red;padding:20px;white-space:pre-wrap;font-size:14px;">PROMISE ERROR: ${e.reason}</pre>`;
+});
 
 function InstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
