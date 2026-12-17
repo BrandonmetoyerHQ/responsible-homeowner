@@ -1086,6 +1086,10 @@ export default function App() {
               : currentProperty.loanBalance,
         },
       }),
+    [currentProperty, homeOverrides.estimatedValue, homeOverrides.mortgageBalance]
+  );
+    [currentProperty, homeOverrides.estimatedValue, homeOverrides.mortgageBalance]
+  );
     [currentProperty, homeOverrides]
   );
 
