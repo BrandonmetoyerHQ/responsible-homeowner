@@ -990,7 +990,7 @@ export default function App() {
 
   const [homeA, setHomeA] = useState({
     label: 'Home A (Current Home)',
-    price: currentProperty.estimatedValue,
+    price: INITIAL_PROPERTIES[0].estimatedValue,
     downPct: 20,
     rate: 6.125,
     county: 'Arapahoe',
