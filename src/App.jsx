@@ -1088,10 +1088,6 @@ export default function App() {
       }),
     [currentProperty, homeOverrides.estimatedValue, homeOverrides.mortgageBalance]
   );
-    [currentProperty, homeOverrides.estimatedValue, homeOverrides.mortgageBalance]
-  );
-    [currentProperty, homeOverrides]
-  );
 
   const estimatedEquity = effectiveMetrics.equity ?? 0;
   const isUnderwater = effectiveMetrics.isUnderwater;
