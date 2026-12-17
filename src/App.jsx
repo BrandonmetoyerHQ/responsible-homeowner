@@ -3107,14 +3107,12 @@ export default function App() {
                             type="number"
                             value={homeOverrides.mortgageBalance ?? effectiveMetrics.mortgageBalance}
                             onChange={(e) => {
-                              const raw = e.target.value;
+const raw = e.target.value;
                               setHomeOverrides((prev) => ({
                                 ...prev,
                                 mortgageBalance: raw === '' ? null : Number(raw),
                               }));
                             }}
-                            className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
-                          />
                             className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
                           />
                         </label>
