@@ -148,6 +148,106 @@ function InstallPrompt() {
   );
 }
 
+// --- HOMEOWNER ENGINE: ZEROED BASELINE, XP TIERS, PERKS & OVERRIDES ---
+const CORE_APPLIANCES = [
+  'HVAC',
+  'Water Heater',
+  'Roof',
+  'Electrical / Plumbing',
+  'Stove',
+  'Microwave',
+  'Refrigerator',
+  'Dishwasher',
+  'Washer',
+  'Dryer',
+];
+
+const XP_TIERS = [
+  {
+    id: 'foundation',
+    name: 'Foundation',
+    minXp: 0,
+    maxXp: 149,
+    summary: 'Verify your address and log your core home systems & appliances.',
+  },
+  {
+    id: 'proactive',
+    name: 'Proactive Owner',
+    minXp: 150,
+    maxXp: 399,
+    summary: 'Unlocks deeper maintenance & equity planning insights.',
+  },
+  {
+    id: 'steward',
+    name: 'Steward / VIP',
+    minXp: 400,
+    maxXp: 999999,
+    summary: 'Unlocks priority perk eligibility with verified local partners.',
+  },
+];
+
+// Plug in verified local pros/offers later by flipping isActive to true
+const PARTNER_PERKS = [
+  {
+    id: 'hvac-tuneup',
+    tierRequired: 'proactive',
+    category: 'HVAC',
+    partnerName: 'Verified Partner (Coming Soon)',
+    perkTitle: 'Annual Furnace & AC Tune-Up Discount',
+    terms: 'Unlocks when partner offers go live.',
+    isActive: false,
+  },
+  {
+    id: 'refi-review',
+    tierRequired: 'steward',
+    category: 'Mortgage / Planning',
+    partnerName: 'Verified Partner (Coming Soon)',
+    perkTitle: 'Complimentary Equity & Rate Strategy Review',
+    terms: 'Unlocks when partner offers go live.',
+    isActive: false,
+  },
+];
+
+function getXpTier(xp = 0) {
+  return XP_TIERS.find((t) => xp >= t.minXp && xp <= t.maxXp) || XP_TIERS[0];
+}
+
+function getEffectiveHomeMetrics(home) {
+  const effectiveValue =
+    home?.overrides?.estimatedValue ?? home?.publicRecord?.estimatedValue ?? 0;
+  const mortgageBalance = home?.overrides?.mortgageBalance ?? null;
+  const hasMortgageData = mortgageBalance !== null && mortgageBalance !== '';
+  const equity = hasMortgageData ? effectiveValue - Number(mortgageBalance) : null;
+  const isUnderwater = equity !== null && equity < 0;
+
+  return {
+    effectiveValue,
+    mortgageBalance: hasMortgageData ? Number(mortgageBalance) : 0,
+    hasMortgageData,
+    equity,
+    isUnderwater,
+  };
+}
+
+function getNextBestAction(appliances = []) {
+  const loggedTypes = new Set(appliances.map((a) => (a.type || '').toLowerCase()));
+  const missing = CORE_APPLIANCES.filter((item) => !loggedTypes.has(item.toLowerCase()));
+  if (missing.length > 0) {
+    return {
+      isMissingCore: true,
+      targetItem: missing[0],
+      message: `Log your ${missing[0]} to unlock lifespan alerts and raise your Home Grade (+50 XP).`,
+      remainingCount: missing.length,
+    };
+  }
+  return {
+    isMissingCore: false,
+    targetItem: null,
+    message: 'All core systems are logged! Review upcoming seasonal maintenance or check your equity.',
+    remainingCount: 0,
+  };
+}
+
 // --- AGENT PROFILES (MULTI-TENANT WHITE-LABEL SAAS PREVIEW) ---
 const AGENT_PROFILES = {
   brandon: {
