@@ -992,11 +992,11 @@ export default function App() {
     { badge: 'Local Market Win', text: 'Aurora 80018 median home values edged up +0.4% this month.' },
     { badge: 'Protective Alert', text: 'Clear NOAA hail radar within 3 miles — roof looks protected.' },
     { badge: '6-Mo Pre-Failure Watch', text: 'Set aside ~$115/mo toward your 2021–2023 appliance reserve.' }
-  ];
+];
 
   const [homeA, setHomeA] = useState({
     label: 'Home A (Current Home)',
-    price: 538000,
+    price: effectiveMetrics.effectiveValue,
     downPct: 20,
     rate: 6.125,
     county: 'Arapahoe',
@@ -1691,7 +1691,10 @@ export default function App() {
         <span className={`font-semibold ${ui.text}`}>PWA V5 Prototype</span>
         <span className={`h-3.5 w-px ${isLight ? 'bg-slate-200' : 'bg-white/10'}`} />
         <button
-          onClick={() => setThemeMode((m) => (m === 'light' ? 'dark' : 'light'))}
+          onClick={() => {
+            alert('Theme Switcher: toggles between Quiet Luxury (light) and Obsidian Dark mode across your dashboard.');
+            setThemeMode((m) => (m === 'light' ? 'dark' : 'light'));
+          }}
           className={`font-medium flex items-center gap-1.5 px-2.5 py-1 rounded-full cursor-pointer transition ${
             isLight ? 'hover:bg-slate-100' : 'hover:bg-white/5'
           }`}
@@ -2344,8 +2347,43 @@ export default function App() {
                   {formatCurrency(estimatedEquity)}
                 </p>
                 <p className={`text-[13px] tabular-nums mt-2 ${ui.muted}`}>
-                  of {formatCurrency(currentProperty.estimatedValue)} est. value
+                  of {formatCurrency(effectiveMetrics.effectiveValue)} est. value
                 </p>
+                <div className="flex items-center gap-2 mt-2">
+                  <label className={`text-[11px] font-medium ${ui.muted}`}>
+                    Your Value ($):
+                  </label>
+                  <input
+                    type="number"
+                    placeholder={String(effectiveMetrics.effectiveValue)}
+                    value={homeOverrides.estimatedValue ?? ''}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      const nextVal = val === '' ? null : Number(val);
+                      setHomeOverrides((prev) => ({
+                        ...prev,
+                        estimatedValue: nextVal,
+                      }));
+                      setHomeA((prev) => ({
+                        ...prev,
+                        price: nextVal ?? currentProperty.estimatedValue,
+                      }));
+                    }}
+                    className={`w-32 rounded-xl px-2.5 py-1 text-[12px] font-semibold tabular-nums border ${ui.input}`}
+                  />
+                  {homeOverrides.estimatedValue !== null && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setHomeOverrides((prev) => ({ ...prev, estimatedValue: null }));
+                        setHomeA((prev) => ({ ...prev, price: currentProperty.estimatedValue }));
+                      }}
+                      className={`text-[11px] underline cursor-pointer ${ui.muted}`}
+                    >
+                      Reset
+                    </button>
+                  )}
+                </div>
                 <div className={`mt-5 pt-4 border-t ${ui.divider} flex items-center justify-between gap-3`}>
                   <div className="min-w-0">
                     <p className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${ui.gold}`}>
@@ -3042,14 +3080,23 @@ export default function App() {
                           Current Home Value ($)
                           <input
                             type="number"
-                            value={homeOverrides.estimatedValue ?? effectiveMetrics.effectiveValue}
+                            placeholder={String(effectiveMetrics.effectiveValue)}
+                            value={homeOverrides.estimatedValue ?? ''}
                             onChange={(e) => {
                               const raw = e.target.value;
+                              const nextVal = raw === '' ? null : Number(raw);
                               setHomeOverrides((prev) => ({
                                 ...prev,
-                                estimatedValue: raw === '' ? null : Number(raw),
+                                estimatedValue: nextVal,
+                              }));
+                              setHomeA((prev) => ({
+                                ...prev,
+                                price: nextVal ?? currentProperty.estimatedValue,
                               }));
                             }}
+                            className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
+                          />
+                        </label>
                             className={`mt-1 w-full rounded-xl px-3 py-2 text-[13px] font-medium tabular-nums border ${ui.input}`}
                           />
                         </label>
