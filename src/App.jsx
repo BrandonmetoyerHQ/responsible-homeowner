@@ -2489,7 +2489,9 @@ export default function App() {
                 </span>
               </button>
             </div>
-          )}
+     </div>
+            );
+          })()}
 
           {/* TAB 1B: FULL HOME REPORT (secondary items moved off the home screen) */}
           {activeTab === 'pulse' && pulseView === 'report' && (
