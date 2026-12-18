@@ -2447,7 +2447,8 @@ export default function App() {
                   <p className={ui.label}>Next Best Action</p>
                   {nextBestAction && !nextBestAction.isHail && (
                     <span className={`text-[11px] font-medium ${ui.muted}`}>{nextBestAction.due}</span>
-                 </div>
+                  )}
+                </div>
                 {nextBestAction ? (
                   <>
                     <p className={`text-[17px] font-semibold leading-snug tracking-tight ${ui.text}`}>
