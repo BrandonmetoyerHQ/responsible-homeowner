@@ -2347,7 +2347,7 @@ export default function App() {
                       <TrendingUp className="w-3 h-3 inline -mt-0.5 mr-1" strokeWidth={2} />
                       Live
                     </span>
-                  </div>
+</div>
                   <p className={`text-[44px] font-semibold tabular-nums tracking-tighter leading-none mt-3 ${ui.text}`}>
                     {formatCurrency(estimatedEquity)}
                   </p>
@@ -2437,12 +2437,57 @@ export default function App() {
                     <span className="font-semibold text-[#FDE68A] tabular-nums">🔥 {streakWeeks}-Wk Streak</span>
                   </div>
                 </div>
-              </div>
-            );
-          })()}
 
               {/* CARD 3 — NEXT BEST ACTION (single micro-task) */}
               <div className={`rounded-[28px] p-6 space-y-4 ${ui.card}`}>
+                <div className="flex items-center justify-between">
+                  <p className={ui.label}>Next Best Action</p>
+                  {nextBestAction && !nextBestAction.isHail && (
+                    <span className={`text-[11px] font-medium ${ui.muted}`}>{nextBestAction.due}</span>
+                  )}
+                </div>
+                {nextBestAction ? (
+                  <>
+                    <p className={`text-[17px] font-semibold leading-snug tracking-tight ${ui.text}`}>
+                      {nextBestAction.title}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleNextBestAction}
+                      className={`w-full py-4 rounded-2xl font-semibold text-[14px] flex items-center justify-center gap-2 rh-press ${
+                        nextBestAction.isHail ? 'bg-[#B42318] hover:bg-[#912018] text-white' : ui.cta
+                      }`}
+                    >
+                      {nextBestAction.isHail ? (
+                        <ShieldCheck className="w-4 h-4" strokeWidth={1.75} />
+                      ) : (
+                        <Check className="w-4 h-4" strokeWidth={2.25} />
+                      )}
+                      <span>{nextBestAction.cta}</span>
+                    </button>
+                  </>
+                ) : (
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-6 h-6 text-[#059669]" strokeWidth={1.5} />
+                    <p className={`text-[15px] font-semibold ${ui.text}`}>You&apos;re all caught up. Nice work.</p>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setPulseView('report')}
+                className={`w-full rounded-2xl px-5 py-4 flex items-center justify-between rh-press ${ui.ghost}`}
+              >
+                <span className="text-[14px] font-semibold">View Full Home Report</span>
+                <span className={`flex items-center gap-1 text-[12px] ${ui.muted}`}>
+                  Systems, loan, recalls & plan
+                  <ChevronRight className="w-4 h-4" />
+                </span>
+              </button>
+              </div>
+            );
+          })()}
                 <div className="flex items-center justify-between">
                   <p className={ui.label}>Next Best Action</p>
                   {nextBestAction && !nextBestAction.isHail && (
