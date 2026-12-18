@@ -2486,11 +2486,11 @@ export default function App() {
                 <span className={`flex items-center gap-1 text-[12px] ${ui.muted}`}>
                   Systems, loan, recalls & plan
                   <ChevronRight className="w-4 h-4" />
-                </span>
+</span>
               </button>
             </div>
-     <</div>
-          )}
+            );
+          })()}
 
           {/* TAB 1B: FULL HOME REPORT (secondary items moved off the home screen) */}
           {activeTab === 'pulse' && pulseView === 'report' && (
