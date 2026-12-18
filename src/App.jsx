@@ -2317,109 +2317,129 @@ export default function App() {
             </div>
           )}
 
-          {/* TAB 1: HOME PULSE — APPLE-STYLE "TOP 3 ESSENTIALS" HOME */}
-          {activeTab === 'pulse' && pulseView === 'home' && (
-            <div className="space-y-6">
-              <p className={`${ui.label} px-1`}>{greetingLine}</p>
+         {/* TAB 1: HOME PULSE — APPLE-STYLE "TOP 3 ESSENTIALS" HOME */}
+          {activeTab === 'pulse' && pulseView === 'home' && (() => {
+            const dailyPulseItems = [
+              {
+                badge: 'Market Pulse',
+                text: `${currentProperty.county} County homes built around ${currentProperty.yearBuilt} are holding steady value.`
+              },
+              {
+                badge: 'Equity Watch',
+                text: `You have ${formatCurrency(estimatedEquity)} in estimated equity based on ${formatCurrency(effectiveMetrics.effectiveValue)}.`
+              },
+              {
+                badge: 'Weather & Roof',
+                text: currentProperty.hailAlert.message
+              }
+            ];
+            const activePulse = dailyPulseItems[dailyPulseIdx % dailyPulseItems.length];
 
-              {/* CARD 1 — EST. HOME EQUITY + MARKET PULSE (Apple Card style) */}
-              <button
-                type="button"
-                onClick={() => setDailyPulseIdx((idx) => (idx + 1) % dailyPulseItems.length)}
-                className={`w-full text-left rounded-[28px] p-6 rh-press ${ui.card}`}
-              >
-                <div className="flex items-start justify-between">
-                  <p className={ui.label}>Est. Home Equity</p>
-                  <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full tabular-nums ${ui.pillEmerald}`}>
-                    <TrendingUp className="w-3 h-3 inline -mt-0.5 mr-1" strokeWidth={2} />
-                    Live
-                  </span>
-                </div>
-                <p className={`text-[44px] font-semibold tabular-nums tracking-tighter leading-none mt-3 ${ui.text}`}>
-                  {formatCurrency(estimatedEquity)}
-                </p>
-                <p className={`text-[13px] tabular-nums mt-2 ${ui.muted}`}>
-                  of {formatCurrency(effectiveMetrics.effectiveValue)} est. value
-                </p>
-                <div className="flex items-center gap-2 mt-2">
-                  <label className={`text-[11px] font-medium ${ui.muted}`}>
-                    Your Value ($):
-                  </label>
-                  <input
-                    type="number"
-                    placeholder={String(effectiveMetrics.effectiveValue)}
-                    value={homeOverrides.estimatedValue ?? ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      const nextVal = val === '' ? null : Number(val);
-                      setHomeOverrides((prev) => ({
-                        ...prev,
-                        estimatedValue: nextVal,
-                      }));
-                      setHomeA((prev) => ({
-                        ...prev,
-                        price: nextVal ?? currentProperty.estimatedValue,
-                      }));
-                    }}
-                    className={`w-32 rounded-xl px-2.5 py-1 text-[12px] font-semibold tabular-nums border ${ui.input}`}
-                  />
-                  {homeOverrides.estimatedValue !== null && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setHomeOverrides((prev) => ({ ...prev, estimatedValue: null }));
-                        setHomeA((prev) => ({ ...prev, price: currentProperty.estimatedValue }));
+            return (
+              <div className="space-y-6">
+                <p className={`${ui.label} px-1`}>{greetingLine}</p>
+
+                {/* CARD 1 — EST. HOME EQUITY + MARKET PULSE (Apple Card style) */}
+                <div className={`w-full text-left rounded-[28px] p-6 rh-press ${ui.card}`}>
+                  <div className="flex items-start justify-between">
+                    <p className={ui.label}>Est. Home Equity</p>
+                    <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full tabular-nums ${ui.pillEmerald}`}>
+                      <TrendingUp className="w-3 h-3 inline -mt-0.5 mr-1" strokeWidth={2} />
+                      Live
+                    </span>
+                  </div>
+                  <p className={`text-[44px] font-semibold tabular-nums tracking-tighter leading-none mt-3 ${ui.text}`}>
+                    {formatCurrency(estimatedEquity)}
+                  </p>
+                  <p className={`text-[13px] tabular-nums mt-2 ${ui.muted}`}>
+                    of {formatCurrency(effectiveMetrics.effectiveValue)} est. value
+                  </p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <label className={`text-[11px] font-medium ${ui.muted}`}>
+                      Your Value ($):
+                    </label>
+                    <input
+                      type="number"
+                      placeholder={String(effectiveMetrics.effectiveValue)}
+                      value={homeOverrides.estimatedValue ?? ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        const nextVal = val === '' ? null : Number(val);
+                        setHomeOverrides((prev) => ({
+                          ...prev,
+                          estimatedValue: nextVal,
+                        }));
+                        setHomeA((prev) => ({
+                          ...prev,
+                          price: nextVal ?? currentProperty.estimatedValue,
+                        }));
                       }}
-                      className={`text-[11px] underline cursor-pointer ${ui.muted}`}
-                    >
-                      Reset
-                    </button>
-                  )}
-                </div>
-                <div className={`mt-5 pt-4 border-t ${ui.divider} flex items-center justify-between gap-3`}>
-                  <div className="min-w-0">
-                    <p className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${ui.gold}`}>
-                      {dailyPulseItems[dailyPulseIdx].badge}
-                    </p>
-                    <p key={dailyPulseIdx} className={`text-[13px] leading-snug mt-0.5 rh-fade ${ui.text2}`}>
-                      {dailyPulseItems[dailyPulseIdx].text}
-                    </p>
+                      className={`w-32 rounded-xl px-2.5 py-1 text-[12px] font-semibold tabular-nums border ${ui.input}`}
+                    />
+                    {homeOverrides.estimatedValue !== null && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setHomeOverrides((prev) => ({ ...prev, estimatedValue: null }));
+                          setHomeA((prev) => ({ ...prev, price: currentProperty.estimatedValue }));
+                        }}
+                        className={`text-[11px] underline cursor-pointer ${ui.muted}`}
+                      >
+                        Reset
+                      </button>
+                    )}
                   </div>
-                  <ChevronRight className={`w-4 h-4 shrink-0 ${ui.faint}`} />
+                  <button
+                    type="button"
+                    onClick={() => setDailyPulseIdx((idx) => (idx + 1) % dailyPulseItems.length)}
+                    className={`w-full text-left mt-5 pt-4 border-t ${ui.divider} flex items-center justify-between gap-3 cursor-pointer`}
+                  >
+                    <div className="min-w-0">
+                      <p className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${ui.gold}`}>
+                        {activePulse.badge}
+                      </p>
+                      <p key={dailyPulseIdx} className={`text-[13px] leading-snug mt-0.5 rh-fade ${ui.text2}`}>
+                        {activePulse.text}
+                      </p>
+                    </div>
+                    <ChevronRight className={`w-4 h-4 shrink-0 ${ui.faint}`} />
+                  </button>
                 </div>
-              </button>
 
-              {/* CARD 2 — ROLLING HOME GRADE + UNCAPPED XP & STREAK */}
-              <div className="relative overflow-hidden rounded-[28px] p-6 text-white bg-gradient-to-br from-[#064E3B] to-[#059669] shadow-[0_24px_48px_-24px_rgba(6,78,59,0.8)] space-y-5">
-                <div className="pointer-events-none absolute -top-20 -right-16 w-56 h-56 rounded-full bg-white/10 blur-2xl" />
-                <div className="pointer-events-none absolute -bottom-24 -left-10 w-48 h-48 rounded-full bg-[#D4AF37]/15 blur-2xl" />
-                <div className="relative flex items-end justify-between gap-3">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-emerald-100/80 font-semibold">
-                      Rolling Home Grade
-                    </p>
-                    <p className="text-[13px] text-emerald-50/80 mt-1">Dual-Score System</p>
+                {/* CARD 2 — ROLLING HOME GRADE + UNCAPPED XP & STREAK */}
+                <div className="relative overflow-hidden rounded-[28px] p-6 text-white bg-gradient-to-br from-[#064E3B] to-[#059669] shadow-[0_24px_48px_-24px_rgba(6,78,59,0.8)] space-y-5">
+                  <div className="pointer-events-none absolute -top-20 -right-16 w-56 h-56 rounded-full bg-white/10 blur-2xl" />
+                  <div className="pointer-events-none absolute -bottom-24 -left-10 w-48 h-48 rounded-full bg-[#D4AF37]/15 blur-2xl" />
+                  <div className="relative flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-emerald-100/80 font-semibold">
+                        Rolling Home Grade
+                      </p>
+                      <p className="text-[13px] text-emerald-50/80 mt-1">Dual-Score System</p>
+                    </div>
+                    <div className="text-right tabular-nums leading-none">
+                      <span className="text-[56px] font-semibold tracking-tighter">{currentProperty.healthScore}</span>
+                      <span className="text-[15px] text-emerald-100/70 font-medium">/100</span>
+                    </div>
                   </div>
-                  <div className="text-right tabular-nums leading-none">
-                    <span className="text-[56px] font-semibold tracking-tighter">{currentProperty.healthScore}</span>
-                    <span className="text-[15px] text-emerald-100/70 font-medium">/100</span>
+                  <div className="relative w-full h-2 rounded-full bg-black/20 ring-1 ring-inset ring-white/10 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-white transition-all duration-700 ease-out"
+                      style={{ width: `${currentProperty.healthScore}%` }}
+                    />
                   </div>
-                </div>
-                <div className="relative w-full h-2 rounded-full bg-black/20 ring-1 ring-inset ring-white/10 overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-white transition-all duration-700 ease-out"
-                    style={{ width: `${currentProperty.healthScore}%` }}
-                  />
-                </div>
-                <div className="relative flex items-center justify-between rounded-2xl bg-white/10 ring-1 ring-inset ring-white/15 backdrop-blur-xl px-4 py-3 text-[13px]">
-                  <div className="flex items-center gap-1.5 font-semibold tabular-nums">
-                    <Sparkles className="w-3.5 h-3.5 text-[#FDE68A]" strokeWidth={1.75} />
-                    <span>{homeXp.toLocaleString()} XP</span>
-                    <span className="text-emerald-100/70 font-normal">• Uncapped</span>
+                  <div className="relative flex items-center justify-between rounded-2xl bg-white/10 ring-1 ring-inset ring-white/15 backdrop-blur-xl px-4 py-3 text-[13px]">
+                    <div className="flex items-center gap-1.5 font-semibold tabular-nums">
+                      <Sparkles className="w-3.5 h-3.5 text-[#FDE68A]" strokeWidth={1.75} />
+                      <span>{homeXp.toLocaleString()} XP</span>
+                      <span className="text-emerald-100/70 font-normal">• Uncapped</span>
+                    </div>
+                    <span className="font-semibold text-[#FDE68A] tabular-nums">🔥 {streakWeeks}-Wk Streak</span>
                   </div>
-                  <span className="font-semibold text-[#FDE68A] tabular-nums">🔥 {streakWeeks}-Wk Streak</span>
                 </div>
               </div>
+            );
+          })()}
 
               {/* CARD 3 — NEXT BEST ACTION (single micro-task) */}
               <div className={`rounded-[28px] p-6 space-y-4 ${ui.card}`}>
