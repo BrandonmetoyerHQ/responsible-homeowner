@@ -131,7 +131,7 @@ function InstallPrompt() {
               <X className="w-4 h-4" />
             </button>
           </div>
-
+            
           {isIOS ? (
             <p className="text-[11px] text-slate-300 mt-1 leading-relaxed flex flex-wrap items-center gap-1">
               Tap <Share className="w-3.5 h-3.5 inline text-[#E5C158]" /> then{' '}
@@ -1764,10 +1764,10 @@ export default function App() {
   }
 
   return (
-    <div className={`min-h-screen flex flex-col ${themeMode === 'dark' ? 'bg-zinc-950 text-zinc-100' : 'bg-[#F8F6F1] text-zinc-900'}`}>
+    <div className={`rh-app min-h-screen flex flex-col items-center justify-center sm:py-6 font-sans antialiased transition-colors duration-300 ${ui.page}`}>
       {showOwnershipModal && currentProperty && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="max-w-md w-full rounded-xl bg-white p-6 space-y-4">
+          <div className="max-w-md w-full rounded-xl bg-white p-6 space-y-4 text-zinc-900 shadow-xl">
             <h2 className="text-lg font-semibold">Do you own this property?</h2>
             <p className="text-sm opacity-80">{currentProperty.address}</p>
             <div className="flex gap-3">
@@ -1781,7 +1781,7 @@ export default function App() {
                   setShowOwnershipModal(false);
                 }}
                 className="flex-1 px-4 py-2 rounded bg-black text-white"
-              
+              >
                 I Own It (Full Edit)
               </button>
               <button
@@ -1793,7 +1793,7 @@ export default function App() {
                   }));
                   setShowOwnershipModal(false);
                 }}
-                className="flex-1 px-4 py-2 rounded border"
+                className="flex-1 px-4 py-2 rounded border border-zinc-300"
               >
                 Just Researching (Read-Only)
               </button>
@@ -1801,8 +1801,6 @@ export default function App() {
           </div>
         </div>
       )}
-      className={`rh-app min-h-screen flex flex-col items-center justify-center sm:py-6 font-sans antialiased transition-colors duration-300 ${ui.page}`}
-    >
       <style>{MOTION_CSS}</style>
       {/* DESKTOP CONTEXT, THEME TOGGLE & WHITE-LABEL SAAS PREVIEW SWITCHER */}
       <div
@@ -1846,7 +1844,6 @@ export default function App() {
           <span>{activeAgent.shortTitle} (Switch)</span>
         </button>
       </div>
-
       {/* MOBILE-FRAMED PWA SHELL (Max-Width 430px) */}
       <div
         className={`w-full max-w-[430px] h-[100dvh] sm:h-[860px] sm:rounded-[40px] sm:border-[6px] flex flex-col overflow-hidden relative transition-colors duration-300 ${ui.shell}`}
