@@ -194,6 +194,9 @@ const XP_TIERS = [
   },
 ];
 
+// ==========================================
+// SECTION 04: PARTNER PERKS & OFFER CATALOG
+// ==========================================
 // Plug in verified local pros/offers later by flipping isActive to true
 const PARTNER_PERKS = [
   {
@@ -215,7 +218,9 @@ const PARTNER_PERKS = [
     isActive: false,
   },
 ];
-
+// ==========================================
+// SECTION 05: HOMEOWNER ENGINE HELPER FUNCTIONS
+// ==========================================
 function getXpTier(xp = 0) {
   return XP_TIERS.find((t) => xp >= t.minXp && xp <= t.maxXp) || XP_TIERS[0];
 }
