@@ -2602,14 +2602,14 @@ cta: '1-Tap Free Roof & Insurance Check'
                       <p className="text-[13px] text-emerald-50/80 mt-1">Dual-Score System</p>
                     </div>
                     <div className="text-right tabular-nums leading-none">
-                      <span className="text-[56px] font-semibold tracking-tighter">{currentProperty.healthScore}</span>
+                      <span className="text-[56px] font-semibold tracking-tighter">{currentProperty?.healthScore}</span>
                       <span className="text-[15px] text-emerald-100/70 font-medium">/100</span>
                     </div>
                   </div>
                   <div className="relative w-full h-2 rounded-full bg-black/20 ring-1 ring-inset ring-white/10 overflow-hidden">
                     <div
                       className="h-full rounded-full bg-white transition-all duration-700 ease-out"
-                      style={{ width: `${currentProperty.healthScore}%` }}
+                      style={{ width: `${currentProperty?.healthScore}%` }}
                     />
                   </div>
                   <div className="relative flex items-center justify-between rounded-2xl bg-white/10 ring-1 ring-inset ring-white/15 backdrop-blur-xl px-4 py-3 text-[13px]">
@@ -2927,14 +2927,14 @@ cta: '1-Tap Free Roof & Insurance Check'
                     <h2 className={`text-[17px] font-semibold mt-1 tracking-tight ${ui.text}`}>{currentProperty.shortName}</h2>
                   </div>
                   <div className="text-right tabular-nums leading-none">
-                    <span className={`text-3xl font-semibold tracking-tight ${ui.text}`}>{currentProperty.healthScore}</span>
+                    <span className={`text-3xl font-semibold tracking-tight ${ui.text}`}>{currentProperty?.healthScore}</span>
                     <span className={`text-[13px] ${ui.faint}`}>/100</span>
                   </div>
                 </div>
                 <div className={`w-full h-1.5 rounded-full overflow-hidden mb-4 ${ui.track}`}>
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-[#B8932A] to-[#D4AF37] transition-all duration-500"
-                    style={{ width: `${currentProperty.healthScore}%` }}
+                    style={{ width: `${currentProperty?.healthScore}%` }}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -3831,7 +3831,7 @@ const raw = e.target.value;
                 <h3 className="text-[24px] font-semibold tracking-tight">{currentProperty.shortName}</h3>
                 <p className="text-[13px] text-slate-500">
                   Verified Home Grade:{' '}
-                  <strong className="text-[#059669] font-semibold tabular-nums">{currentProperty.healthScore}/100</strong>
+                  <strong className="text-[#059669] font-semibold tabular-nums">{currentProperty?.healthScore}/100</strong>
                 </p>
               </div>
               <div className="w-44 h-44 mx-auto rounded-[20px] border border-slate-200 flex items-center justify-center bg-white shadow-[0_1px_2px_rgba(16,24,40,0.06)]">
