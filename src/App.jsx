@@ -881,6 +881,7 @@ export default function App() {
   const [activeAgentKey, setActiveAgentKey] = useState('brandon'); // 'brandon' | 'jamie'
   const [properties, setProperties] = useState(INITIAL_PROPERTIES);
   const [selectedPropId, setSelectedPropId] = useState(null);
+  const [showSearchScreen, setShowSearchScreen] = useState(false);
   const [ownershipByPropId, setOwnershipByPropId] = useState({});
   const [showOwnershipModal, setShowOwnershipModal] = useState(false);
   const [showPropDropdown, setShowPropDropdown] = useState(false);
@@ -1710,7 +1711,7 @@ export default function App() {
     if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [activeTab, pulseView]);
 
-  if (isAuthed && !currentProperty) {
+  if (isAuthed && showSearchScreen) {
     const handleSearchSubmit = (e) => {
       e.preventDefault();
       const cleaned = addressSearchInput.trim();
@@ -1753,6 +1754,7 @@ export default function App() {
       setProperties((prev) => [newProperty, ...prev]);
       setSelectedPropId(newId);
       setShowOwnershipModal(true);
+      setShowSearchScreen(false);
     };
 
     return (
