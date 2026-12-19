@@ -1321,6 +1321,7 @@ export default function App() {
   };
 
   const toggleWarrantyAlert = (warrantyId) => {
+    if (!canEditProperty) return;
     setProperties((prev) =>
       prev.map((prop) => {
         if (prop.id !== currentProperty.id) return prop;
@@ -1352,6 +1353,8 @@ export default function App() {
       coverage: '5-Yr Protection + Weekly CPSC Recall Watch',
       alertEnabled: true
     };
+    if (!canEditProperty) return;
+    
     setProperties((prev) =>
       prev.map((prop) =>
         prop.id === currentProperty.id ? { ...prop, warranties: [newItem, ...prop.warranties] } : prop
@@ -1376,6 +1379,8 @@ export default function App() {
       coverage: newWarrantyForm.coverage,
       alertEnabled: true
     };
+    if (!canEditProperty) return;
+    
     setProperties((prev) =>
       prev.map((prop) =>
         prop.id === currentProperty.id ? { ...prop, warranties: [item, ...prop.warranties] } : prop
@@ -3463,21 +3468,22 @@ const raw = e.target.value;
                             </p>
                           </div>
                           <button
-                            onClick={() => toggleWarrantyAlert(w.id)}
-                            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 cursor-pointer transition ${
-                              w.alertEnabled ? ui.pillEmerald : ui.pillNeutral
-                            }`}
-                          >
-                            {w.alertEnabled ? 'Watch ON' : 'Paused'}
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+            onClick={() => toggleWarrantyAlert(w.id)}
+            disabled={!canEditProperty}
+            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 transition ${
+              !canEditProperty ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
+            } ${w.alertEnabled ? ui.pillEmerald : ui.pillNeutral}`}
+          >
+            {w.alertEnabled ? 'Watch ON' : 'Paused'}
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+)}
+</div>
+)}
 
           {/* TAB 6 (HEADER SHORTCUT): AI TRIAGE INBOX & BLACK BOOK */}
           {activeTab === 'pros' && (
