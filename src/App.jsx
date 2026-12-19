@@ -880,7 +880,7 @@ export default function App() {
   const [themeMode, setThemeMode] = useState('light'); // 'light' (Quiet Luxury) | 'dark' (Midnight Obsidian)
   const [activeAgentKey, setActiveAgentKey] = useState('brandon'); // 'brandon' | 'jamie'
   const [properties, setProperties] = useState(INITIAL_PROPERTIES);
-  const [selectedPropId, setSelectedPropId] = useState(INITIAL_PROPERTIES[0]?.id ?? null);
+  const [selectedPropId, setSelectedPropId] = useState(null);
   const [ownershipByPropId, setOwnershipByPropId] = useState({});
   const [showOwnershipModal, setShowOwnershipModal] = useState(false);
   const [showPropDropdown, setShowPropDropdown] = useState(false);
