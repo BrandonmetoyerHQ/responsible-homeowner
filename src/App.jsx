@@ -1755,21 +1755,41 @@ export default function App() {
     };
 
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <form onSubmit={handleSearchSubmit} className="w-full max-w-xl space-y-4">
-          <h1 className="text-2xl font-semibold">Search Any Colorado Property</h1>
-          <p className="text-sm opacity-80">
-            No default home is loaded. Search an address to pull up its workspace.
-          </p>
-          <input
-            type="text"
-            value={addressSearchInput}
-            onChange={(e) => setAddressSearchInput(e.target.value)}
-            placeholder="e.g., 1483 Wingfeather Ct, Castle Rock, CO"
-            className="w-full border rounded px-3 py-2"
-          />
-          {searchError && <p className="text-sm text-red-600">{searchError}</p>}
-          <button type="submit" className="px-4 py-2 rounded bg-black text-white">
+      <div className={`min-h-screen flex items-center justify-center p-6 ${ui.bg}`}>
+        <form
+          onSubmit={handleSearchSubmit}
+          className={`w-full max-w-md rounded-[24px] p-6 space-y-5 shadow-sm ${ui.card}`}
+        >
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-[12px] bg-gradient-to-br from-[#064E3B] to-[#059669] flex items-center justify-center text-white font-bold text-[13px] tracking-tight shadow-[0_8px_20px_-8px_rgba(5,150,105,0.6)] shrink-0">
+              RH
+            </div>
+            <div>
+              <h1 className={`text-[18px] font-semibold tracking-tight ${ui.text}`}>
+                Search Any Colorado Property
+              </h1>
+              <p className={`text-[12px] ${ui.muted}`}>
+                Enter an address to open its workspace.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className={`${ui.label} block`}>Property Address</label>
+            <input
+              type="text"
+              value={addressSearchInput}
+              onChange={(e) => setAddressSearchInput(e.target.value)}
+              placeholder="e.g., 1483 Wingfeather Ct, Castle Rock, CO"
+              className={`w-full rounded-xl border px-3.5 py-2.5 text-[14px] outline-none transition ${ui.input || ''} ${ui.dividerSoft} ${ui.text}`}
+            />
+            {searchError && <p className="text-[12px] text-red-500 font-medium">{searchError}</p>}
+          </div>
+
+          <button
+            type="submit"
+            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#064E3B] to-[#059669] text-white text-[14px] font-semibold cursor-pointer hover:opacity-95 transition shadow-[0_8px_20px_-8px_rgba(5,150,105,0.6)]"
+          >
             Continue to Property
           </button>
         </form>
