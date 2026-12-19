@@ -261,7 +261,9 @@ function getNextBestAction(appliances = []) {
   };
 }
 
-// --- AGENT PROFILES (MULTI-TENANT WHITE-LABEL SAAS PREVIEW) ---
+// ==========================================
+// SECTION 06: AGENT PROFILES (WHITE-LABEL SAAS)
+// ==========================================
 const AGENT_PROFILES = {
   brandon: {
     id: 'brandon',
