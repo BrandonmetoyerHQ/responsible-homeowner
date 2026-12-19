@@ -1100,6 +1100,10 @@ export default function App() {
     () => properties.find((p) => p.id === selectedPropId) || null,
     [properties, selectedPropId]
   );
+  const currentOwnershipStatus = currentProperty
+  ? ownershipByPropId[currentProperty.id]
+  : null;
+const canEditProperty = currentOwnershipStatus === 'owned';
 
   const effectiveMetrics = useMemo(
     () =>
@@ -1308,6 +1312,7 @@ export default function App() {
   };
 
   const toggleChecklistItem = (taskId) => {
+    if (!canEditProperty) return;
     setProperties((prev) =>
       prev.map((prop) => {
         if (prop.id !== currentProperty.id) return prop;
@@ -1686,6 +1691,8 @@ export default function App() {
 
   // Wraps the existing HomeFax handler so a Next Best Action also checks off its 90-Day task
   const handleLogHomeFaxSubmit = (e) => {
+    e.preventDefault();
+    if (!canEditProperty) return;
     if (nextActionTaskId && newLogForm.title.trim()) toggleChecklistItem(nextActionTaskId);
     setNextActionTaskId(null);
     handleAddHomeFaxEntry(e);
