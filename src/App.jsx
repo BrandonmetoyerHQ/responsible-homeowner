@@ -154,7 +154,9 @@ function InstallPrompt() {
   );
 }
 
-// --- HOMEOWNER ENGINE: ZEROED BASELINE, XP TIERS, PERKS & OVERRIDES ---
+// ==========================================
+// SECTION 03: HOMEOWNER ENGINE (CORE APPLIANCES & XP TIERS)
+// ==========================================
 const CORE_APPLIANCES = [
   'HVAC',
   'Water Heater',
@@ -167,7 +169,7 @@ const CORE_APPLIANCES = [
   'Washer',
   'Dryer',
 ];
-
+// --- XP Tiers & Progression Thresholds ---
 const XP_TIERS = [
   {
     id: 'foundation',
