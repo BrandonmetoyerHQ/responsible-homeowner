@@ -1663,8 +1663,8 @@ export default function App() {
   const nextBestAction = currentProperty?.hailAlert?.active
     ? {
         isHail: true,
-        title: `Hail tracked ${currentProperty.hailAlert.distance} away — lock in a free roof & insurance check.`,
-        cta: '1-Tap Free Roof & Insurance Check'
+        title: `Hail tracked ${currentProperty?.hailAlert?.distance || ''} away — lock in a free roof & insurance check.`,
+cta: '1-Tap Free Roof & Insurance Check'
       }
     : firstOpenTask
     ? {
@@ -2514,7 +2514,7 @@ export default function App() {
               },
               {
                 badge: 'Weather & Roof',
-                text: currentProperty.hailAlert.message
+                text: currentProperty?.hailAlert?.active.message
               }
             ];
             const activePulse = dailyPulseItems[dailyPulseIdx % dailyPulseItems.length];
@@ -2867,7 +2867,7 @@ export default function App() {
                 </div>
               </div>
 
-              {currentProperty.hailAlert.active ? (
+              {currentProperty?.hailAlert?.active ? (
                 <div
                   className={`rounded-[20px] p-4 ${
                     isLight ? 'bg-rose-50 border border-rose-200/80' : 'bg-[#1F1215] border border-rose-500/25'
@@ -2888,14 +2888,14 @@ export default function App() {
                             isLight ? 'bg-rose-100 text-rose-700' : 'bg-rose-500/15 text-rose-300'
                           }`}
                         >
-                          CO Hail Radar • {currentProperty.hailAlert.distance} Away
+                          CO Hail Radar • {currentProperty?.hailAlert?.distance} Away
                         </span>
                         <span className={`text-[11px] font-medium tabular-nums ${ui.text2}`}>
-                          Max {currentProperty.hailAlert.maxHailSize}
+                          Max {currentProperty?.hailAlert?.maxHailSize}
                         </span>
                       </div>
                       <p className={`text-[13px] mt-2 leading-relaxed ${isLight ? 'text-rose-950' : 'text-slate-100'}`}>
-                        {currentProperty.hailAlert.message}
+                        {currentProperty?.hailAlert?.message}
                       </p>
                       <button
                         onClick={() =>
@@ -2916,7 +2916,7 @@ export default function App() {
               ) : (
                 <div className={`rounded-[20px] px-4 py-3 flex items-center gap-2.5 ${ui.card}`}>
                   <ShieldCheck className={`w-4 h-4 shrink-0 ${ui.emerald}`} strokeWidth={1.75} />
-                  <span className={`text-[12px] leading-relaxed ${ui.text2}`}>{currentProperty.hailAlert.message}</span>
+                  <span className={`text-[12px] leading-relaxed ${ui.text2}`}>{currentProperty?.hailAlert?.message}</span>
                 </div>
               )}
 
