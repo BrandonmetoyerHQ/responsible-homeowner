@@ -261,9 +261,7 @@ function getNextBestAction(appliances = []) {
   };
 }
 
-// ==========================================
-// SECTION 06: AGENT PROFILES (WHITE-LABEL SAAS)
-// ==========================================
+// --- AGENT PROFILES (MULTI-TENANT WHITE-LABEL SAAS PREVIEW) ---
 const AGENT_PROFILES = {
   brandon: {
     id: 'brandon',
@@ -293,9 +291,7 @@ const AGENT_PROFILES = {
   }
 };
 
-// ==========================================
-// SECTION 07: INITIAL PROPERTIES (DEMO SEED DATA)
-// ==========================================
+// --- V2 INITIAL PROPERTIES (DEFAULTING TO 21943 E 8TH AVE, AURORA 2023 BUILD) ---
 const INITIAL_PROPERTIES = [
   {
     id: 'prop-aurora-8th',
@@ -346,9 +342,9 @@ const INITIAL_PROPERTIES = [
         estAvg: 15800,
         status: 'Healthy',
         breakdown: [
-          { item: 'Class 4 Impact Shingle Upgrade (Future)', cost: '\$9,200' },
-          { item: 'Tear-Off, Synthetic Felt & Ridge Vent', cost: '\$4,100' },
-          { item: 'Arapahoe County Permit & Disposal', cost: '\$2,500' }
+          { item: 'Class 4 Impact Shingle Upgrade (Future)', cost: '$9,200' },
+          { item: 'Tear-Off, Synthetic Felt & Ridge Vent', cost: '$4,100' },
+          { item: 'Arapahoe County Permit & Disposal', cost: '$2,500' }
         ],
         note: '3 years into 25-year lifespan. Recommend annual post-hail drone check each June.'
       },
@@ -363,9 +359,9 @@ const INITIAL_PROPERTIES = [
         estAvg: 9500,
         status: 'Healthy',
         breakdown: [
-          { item: 'High-Efficiency Two-Stage Furnace', cost: '\$4,600' },
-          { item: '3.5-Ton Condenser & Evaporator Coil', cost: '\$3,400' },
-          { item: 'Labor, Line Flush & Smart Thermostat', cost: '\$1,500' }
+          { item: 'High-Efficiency Two-Stage Furnace', cost: '$4,600' },
+          { item: '3.5-Ton Condenser & Evaporator Coil', cost: '$3,400' },
+          { item: 'Labor, Line Flush & Smart Thermostat', cost: '$1,500' }
         ],
         note: 'Builder 1-yr labor warranty expired; 10-yr manufacturer parts warranty active.'
       },
@@ -380,8 +376,8 @@ const INITIAL_PROPERTIES = [
         estAvg: 2400,
         status: 'Healthy',
         breakdown: [
-          { item: '50-Gal Power Vent Unit + Expansion Tank', cost: '\$1,550' },
-          { item: 'Installation, Haul-Away & Permit', cost: '\$850' }
+          { item: '50-Gal Power Vent Unit + Expansion Tank', cost: '$1,550' },
+          { item: 'Installation, Haul-Away & Permit', cost: '$850' }
         ],
         note: 'Annual tank flush keeps efficiency high and protects 6-yr manufacturer tank warranty.'
       },
@@ -396,18 +392,18 @@ const INITIAL_PROPERTIES = [
         estAvg: 4350,
         status: 'Monitor',
         breakdown: [
-          { item: 'South/West Window & Siding Re-Caulk', cost: '\$950' },
-          { item: 'Full 2-Coat UV Acrylic Exterior Paint', cost: '\$3,400' }
+          { item: 'South/West Window & Siding Re-Caulk', cost: '$950' },
+          { item: 'Full 2-Coat UV Acrylic Exterior Paint', cost: '$3,400' }
         ],
         note: 'Builder-grade paint in Colorado sun typically needs preventive trim caulking around Year 3–4.'
       }
     ],
     checklist: [
-      { id: 'c1', task: 'Install MERV-11 furnace filter (20x25x4) & log in HomeFax (\$28)', due: 'Month 1', done: true },
-      { id: 'c2', task: 'Attach Closing Gift QR tag to Main Water Shutoff Valve (\$0)', due: 'Month 1', done: true },
-      { id: 'c3', task: 'Swap fridge water filter & test sump pump float (\$45)', due: 'Month 2', done: false },
-      { id: 'c4', task: 'Flush 50-gal water heater sediment & inspect anode rod (\$0–\$140)', due: 'Month 2', done: false },
-      { id: 'c5', task: 'Re-caulk south/west exterior window trim before winter (\$180)', due: 'Month 3', done: false }
+      { id: 'c1', task: 'Install MERV-11 furnace filter (20x25x4) & log in HomeFax ($28)', due: 'Month 1', done: true },
+      { id: 'c2', task: 'Attach Closing Gift QR tag to Main Water Shutoff Valve ($0)', due: 'Month 1', done: true },
+      { id: 'c3', task: 'Swap fridge water filter & test sump pump float ($45)', due: 'Month 2', done: false },
+      { id: 'c4', task: 'Flush 50-gal water heater sediment & inspect anode rod ($0–$140)', due: 'Month 2', done: false },
+      { id: 'c5', task: 'Re-caulk south/west exterior window trim before winter ($180)', due: 'Month 3', done: false }
     ],
     homeFaxLedger: [
       {
@@ -427,7 +423,7 @@ const INITIAL_PROPERTIES = [
         date: 'Oct 04, 2026',
         title: 'Annual Fall Furnace Combustion & A/C Coil Service',
         vendor: 'High Plains Comfort HVAC • Invoice #HP-9941',
-        cost: '\$119',
+        cost: '$119',
         notes: 'Heat exchanger verified intact; static pressure 0.48 in WC; MERV-11 filter installed.'
       },
       {
@@ -437,7 +433,7 @@ const INITIAL_PROPERTIES = [
         date: 'Apr 12, 2026',
         title: '6-Month HVAC MERV-11 Filter & Fridge Cartridge Swap',
         vendor: 'Homeowner Maintenance Log (Photo Attached)',
-        cost: '\$64',
+        cost: '$64',
         notes: 'Replaced 20x25x4 pleated media filter and Whirlpool Everydrop Filter 1.'
       }
     ],
@@ -480,7 +476,7 @@ const INITIAL_PROPERTIES = [
         title: 'Final Closing Disclosure (CD) & Owner Title Policy',
         date: 'Sep 22, 2023',
         size: '1.6 MB • Offline Cached',
-        summary: 'Purchase Price: \$515,000 | Starting Loan: \$463,500 | UWM Conventional 30-Yr Fixed at 6.125%.',
+        summary: 'Purchase Price: $515,000 | Starting Loan: $463,500 | UWM Conventional 30-Yr Fixed at 6.125%.',
         highlights: ['Original ALTA Owner Title Policy #CO-992041 active', 'Builder 10-Yr Structural Warranty certificate attached']
       },
       {
@@ -489,7 +485,7 @@ const INITIAL_PROPERTIES = [
         title: 'Earnest Money & Closing Wire Confirmation',
         date: 'Aug 29, 2023',
         size: '390 KB • Verified Receipt',
-        summary: '\$7,500 Earnest Money wire verified with Land Title Guarantee Company.',
+        summary: '$7,500 Earnest Money wire verified with Land Title Guarantee Company.',
         highlights: ['Credited in full on Closing Disclosure Page 3']
       },
       {
@@ -507,7 +503,7 @@ const INITIAL_PROPERTIES = [
         title: 'Uniform Residential Appraisal & Current Equity Update',
         date: 'Sep 12, 2023',
         size: '2.9 MB • Lender Copy',
-        summary: 'Original Appraised Value: \$518,000 | Current Est. Value: \$538,000 (+\$95,900 Gross Equity).',
+        summary: 'Original Appraised Value: $518,000 | Current Est. Value: $538,000 (+$95,900 Gross Equity).',
         highlights: ['Projected 80% LTV PMI removal milestone in 14 months']
       }
     ],
@@ -593,6 +589,443 @@ const INITIAL_PROPERTIES = [
         estAvg: 23800,
         status: 'Monitor',
         breakdown: [
+          { item: 'Ridge Cap & Flashing Hail Inspection', cost: '$0 (Free)' },
+          { item: 'Full Class 4 Replacement Est.', cost: '$23,800' }
+        ],
+        note: 'Recent hail within 1.9 miles—document roof condition now while claim window is fresh.'
+      },
+      {
+        id: 'hvac',
+        name: 'Dual-Zone Lennox HVAC',
+        icon: 'hvac',
+        ageYears: 8,
+        lifespanYears: 16,
+        estCostLow: 11000,
+        estCostHigh: 14500,
+        estAvg: 12800,
+        status: 'Healthy',
+        breakdown: [{ item: 'Dual-Zone Damper & Furnace System', cost: '$12,800' }],
+        note: 'Operating smoothly.'
+      },
+      {
+        id: 'water-heater',
+        name: 'Navien NPE-240A2 Tankless Heater',
+        icon: 'water',
+        ageYears: 2,
+        lifespanYears: 20,
+        estCostLow: 3800,
+        estCostHigh: 4600,
+        estAvg: 4200,
+        status: 'Healthy',
+        breakdown: [{ item: 'Condensing Tankless Unit + Descale Kit', cost: '$4,200' }],
+        note: 'Installed 2024 with Douglas County permit.'
+      }
+    ],
+    checklist: [
+      { id: 'cr1', task: 'Schedule free hail drone check after 80104 storm swath ($0)', due: 'Immediate', done: false },
+      { id: 'cr2', task: 'Annual vinegar flush on Navien tankless heater ($135)', due: 'Month 1', done: true }
+    ],
+    homeFaxLedger: [
+      {
+        id: 'hf-cr1',
+        tier: 'gold',
+        tierLabel: 'Municipal Permit Verified',
+        date: 'May 19, 2024',
+        title: 'Navien Tankless Water Heater & Gas Line Upgrade',
+        vendor: 'Douglas County Building Dept • Permit #DG-2024-8821',
+        cost: '$4,150',
+        notes: 'Dedicated PVC intake/exhaust and recirculation loop inspected.'
+      }
+    ],
+    qrTags: [
+      {
+        id: 'tag-cr1',
+        tagNumber: 'TAG #01',
+        location: 'Main Water Shutoff & PRV Valve',
+        locationDetail: 'Finished Basement Utility Closet',
+        emergencyAction: 'Close blue ball valve above pressure-reducing valve.',
+        recallStatus: 'Clear • Replaced 2024',
+        proName: 'High Plains Comfort Plumbing',
+        proPhone: '303-555-0148'
+      }
+    ],
+    documents: [
+      {
+        id: 'doc-cr1',
+        category: 'Closing & Title',
+        title: 'Douglas County Closing Disclosure & Deed',
+        date: 'Jun 11, 2021',
+        size: '2.1 MB • Offline Cached',
+        summary: 'Purchase Price: $665,000 | Est. Current Value: $745,000 | Equity: $235,000.',
+        highlights: ['No PMI (>31% equity verified)', 'HOA status letter archived']
+      }
+    ],
+    warranties: [
+      {
+        id: 'w-cr1',
+        appliance: 'Navien NPE-240A2 Tankless Water Heater',
+        serial: 'NVN-2024-99410',
+        installed: 'May 2024',
+        expires: 'May 2039',
+        daysRemaining: 4530,
+        coverage: '15-Yr Heat Exchanger Warranty',
+        alertEnabled: true
+      }
+    ]
+  }
+];
+
+// --- AI CUSTOMER SERVICE TRIAGE INBOX SAMPLE DATA ---
+const INITIAL_AI_INBOX = [
+  {
+    id: 'msg-1',
+    clientName: 'Marcus & Elena T.',
+    property: '21943 E 8th Ave, Aurora',
+    timeAgo: '14 mins ago',
+    status: 'auto_resolved',
+    category: 'Routine Maintenance & Warranty',
+    question:
+      'Hey! What size furnace filter does our Aurora house take, and is our Whirlpool stove part of any recall?',
+    aiReply:
+      'Hi Marcus & Elena! Your Carrier 96% furnace at 21943 E 8th Ave uses a 20x25x4 MERV-11 pleated filter (last changed Apr 12, 2026). Also, our weekly CPSC recall sweep checked your 2023 Whirlpool Gas Range (Model WFG550S0LZ) this Monday—0 recalls found. Both specs are saved under Tag #02 and Tag #03 in your HomeFax Vault!'
+  },
+  {
+    id: 'msg-2',
+    clientName: 'Derrick H.',
+    property: '19204 E Lehigh Pl, Aurora',
+    timeAgo: '42 mins ago',
+    status: 'auto_resolved',
+    category: 'Mortgage Servicer & PMI Question',
+    question: 'Where do I log in to pay my mortgage this month and how close am I to dropping PMI?',
+    aiReply:
+      'Hi Derrick! You can tap the "Pay Mortgage (UWM)" button right on your Home Pulse screen to open YourMortgageOnline.com directly. Based on your synced statement and current Arapahoe County valuation, you are ~11 months away from 80% LTV—we will automatically notify you when you are eligible to request PMI removal.'
+  },
+  {
+    id: 'msg-3',
+    clientName: 'Sarah & Devon K.',
+    property: '277 S Larkspur Dr, Castle Rock',
+    timeAgo: '1 hr ago',
+    status: 'escalated',
+    escalationReason: 'High-Value Transaction + Insurance Claim Strategy',
+    question:
+      'We got a $31,000 roof insurance estimate after the Castle Rock hailstorm, AND we are thinking about selling this spring to buy a $925k ranch in Parker. Should we finish the roof claim before listing or credit the buyer?',
+    aiDraftSuggestion:
+      'Drafted Note for Brandon: Client has $235k equity in 80104 + an active $31k RCV hail claim. Recommend completing Class 4 roof replacement prior to spring listing to maximize retail buyer appeal & insurance insurability, while pre-underwriting a bridge/move-up loan via Central Park Mortgage.'
+  },
+  {
+    id: 'msg-4',
+    clientName: 'Carlos M.',
+    property: '4812 S Nucla St, Aurora',
+    timeAgo: '3 hrs ago',
+    status: 'escalated',
+    escalationReason: 'Rate-and-Term Refi + HELOC Structuring',
+    question:
+      'We want to pull $65k out for a basement finish without losing our 3.25% first mortgage. Can you run a HELOC vs. cash-out refi comparison for us?',
+    aiDraftSuggestion:
+      'Drafted Note for Brandon: Preserve client’s 3.25% first lien; model a standalone fixed-rate second lien / HELOC through Central Park Mortgage and attach the 2026 basement permit valuation boost in their HomeFax ledger.'
+  }
+];
+
+// --- VETTED LOCAL PROS ("BRANDON'S BLACK BOOK") ---
+const LOCAL_PROS = [
+  {
+    id: 'pro-1',
+    name: 'Front Range Summit Roofing',
+    category: 'Roofing & Hail',
+    contact: 'Marcus Vance, Lead Estimator',
+    phone: '303-555-0192',
+    serviceArea: 'Aurora, Centennial, Parker & Denver Metro',
+    diagnosticFee: '$0 Drone & Hail Inspection',
+    insuranceVerified: 'CO Reg #RF-88412 • $2M GL + Workers Comp',
+    rating: '4.9 (142 Client Jobs)',
+    notes: 'Specializes in Class 4 impact-resistant shingle upgrades and Xactimate insurance claim documentation.'
+  },
+  {
+    id: 'pro-2',
+    name: 'High Plains Comfort HVAC & Plumbing',
+    category: 'HVAC & Plumbing',
+    contact: 'David Kowalski, Master Plumber',
+    phone: '303-555-0148',
+    serviceArea: 'Arapahoe, Douglas & Denver Counties',
+    diagnosticFee: '$69 Service Call (Waived w/ Repair)',
+    insuranceVerified: 'CO Master Plumber #MP-194022 • Insured',
+    rating: '4.9 (210 Client Jobs)',
+    notes: 'Same-day water heater replacements, tankless descaling, and Xcel rebate-qualified heat pump/furnace installs.'
+  },
+  {
+    id: 'pro-3',
+    name: 'Mile High Volt & Panel Electric',
+    category: 'Electrical',
+    contact: 'Elena Rostova, Master Electrician',
+    phone: '720-555-0174',
+    serviceArea: 'Denver, Aurora, Littleton',
+    diagnosticFee: '$85 Troubleshooting / Free Panel Quotes',
+    insuranceVerified: 'DORA Licensed #EC-0104882 • Bonded',
+    rating: '5.0 (89 Client Jobs)',
+    notes: '200-Amp service upgrades, Level-2 EV charger installs, and inspection GFCI/AFCI punch-list repairs.'
+  },
+  {
+    id: 'pro-4',
+    name: 'Centennial Turf & Sprinkler Care',
+    category: 'Lawn & Sprinkler',
+    contact: 'Trevor Jenkins',
+    phone: '720-555-0133',
+    serviceArea: 'Aurora 80015–80018, Castle Rock, Highlands Ranch',
+    diagnosticFee: '$55 Spring Activation / Blowout',
+    insuranceVerified: 'CO Dept of Ag Licensed • $1M Liability',
+    rating: '4.8 (115 Client Jobs)',
+    notes: 'Backflow preventer testing, smart Rachio controller setups, and seasonal aeration.'
+  },
+  {
+    id: 'pro-5',
+    name: 'Rockies Radon & Structural Diagnostics',
+    category: 'Foundation & Radon',
+    contact: 'Grant Holloway, PE',
+    phone: '303-555-0161',
+    serviceArea: 'Front Range Corridor',
+    diagnosticFee: '$150 Radon Mitigation Audit / $350 Structural',
+    insuranceVerified: 'NRPP Certified • Licensed Structural PE',
+    rating: '4.9 (64 Client Jobs)',
+    notes: 'Expansive bentonite soil drainage grading, helical piers, and sub-slab radon mitigation.'
+  }
+];
+
+const COUNTY_RATES = [
+  { name: 'Arapahoe', rate: 0.0055, label: 'Arapahoe County (~0.55%)' },
+  { name: 'Douglas', rate: 0.0058, label: 'Douglas County (~0.58%)' },
+  { name: 'Denver', rate: 0.0052, label: 'Denver County (~0.52%)' },
+  { name: 'Jefferson', rate: 0.0056, label: 'Jefferson County (~0.56%)' }
+];
+
+// Visual-only: editorial cover tones for the Social Design Feed (no data/logic impact)
+const TAG_COVERS = {
+  Kitchen: { from: '#7C2D12', to: '#C2410C', Icon: Flame },
+  'Living Room': { from: '#1F2937', to: '#57534E', Icon: Paintbrush },
+  Garage: { from: '#0F172A', to: '#475569', Icon: Wrench },
+  Exterior: { from: '#064E3B', to: '#059669', Icon: Home },
+  Appliance: { from: '#1E3A8A', to: '#3B82F6', Icon: Droplets }
+};
+const DEFAULT_COVER = { from: '#334155', to: '#64748B', Icon: Sparkles };
+
+// --- 3-ROLE ONBOARDING (DEMO SIGN-IN) ---
+const ROLE_OPTIONS = [
+  {
+    id: 'current',
+    title: 'Current Homeowner',
+    subtitle: 'Track equity, maintenance & your HomeFax record',
+    Icon: Home,
+    startTab: 'pulse',
+    headline: 'Welcome home.',
+    loginSub: 'Sign in to see your equity, Home Grade and next best action.',
+    emailPlaceholder: 'you@example.com'
+  },
+  {
+    id: 'future',
+    title: 'Future Homeowner',
+    subtitle: 'Build credit readiness & save toward the keys',
+    Icon: KeyRound,
+    startTab: 'credit',
+    headline: 'Your path to the keys.',
+    loginSub: 'Sign in to continue your credit & down-payment readiness plan.',
+    emailPlaceholder: 'you@example.com'
+  },
+  {
+    id: 'pro',
+    title: 'Real Estate Professional',
+    subtitle: 'AI client inbox, vetted pros & sponsor ROI',
+    Icon: Briefcase,
+    startTab: 'pros',
+    headline: 'Your client command center.',
+    loginSub: 'Sign in to review escalations and your Black Book.',
+    emailPlaceholder: 'agent@brokerage.com'
+  }
+];
+
+// --- APPLE-STYLE MOTION (pure CSS keyframes — no extra dependencies) ---
+const MOTION_CSS = `
+@keyframes rhFadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rhFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rhSheetUp { from { opacity: 0; transform: translateY(40px) scale(0.985); } to { opacity: 1; transform: none; } }
+.rh-fade-up { animation: rhFadeUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rh-fade { animation: rhFade 0.36s ease-out both; }
+.rh-sheet-up { animation: rhSheetUp 0.46s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rh-overlay { animation: rhFade 0.25s ease-out both; }
+.rh-app button, .rh-app a, .rh-press {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s, box-shadow 0.2s, opacity 0.2s, border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.rh-app button:not(:disabled):active, .rh-app a:active, .rh-press:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) {
+  .rh-fade-up, .rh-fade, .rh-sheet-up, .rh-overlay { animation: none; }
+  .rh-app button:active, .rh-app a:active, .rh-press:active { transform: none; }
+}
+`;
+
+// Utility formatter
+const formatCurrency = (num) =>
+  new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: 0
+  }).format(Math.round(num || 0));
+
+export default function App() {
+  // Navigation & Global State
+  const [activeTab, setActiveTab] = useState('pulse'); // 'pulse' | 'credit' | 'cost' | 'vault' | 'social' | 'pros'
+  const [themeMode, setThemeMode] = useState('light'); // 'light' (Quiet Luxury) | 'dark' (Midnight Obsidian)
+  const [activeAgentKey, setActiveAgentKey] = useState('brandon'); // 'brandon' | 'jamie'
+  const [properties, setProperties] = useState(INITIAL_PROPERTIES);
+  const [selectedPropId, setSelectedPropId] = useState(INITIAL_PROPERTIES[0].id);
+  const [showPropDropdown, setShowPropDropdown] = useState(false);
+  const [showInstallBanner, setShowInstallBanner] = useState(true);
+
+  // Dual-Score Engine: Rolling 0-100 Grade + Uncapped Lifetime XP & Streak (Zeroed Baseline)
+  const [homeXp, setHomeXp] = useState(0);
+  const [streakWeeks, setStreakWeeks] = useState(0);
+
+  // User Overrides, Separate Researched Homes & First-Click Tips
+  const [homeOverrides, setHomeOverrides] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('rh_home_overrides')) || {
+        estimatedValue: null,
+        mortgageBalance: null,
+        yearBuilt: null,
+      };
+    } catch {
+      return { estimatedValue: null, mortgageBalance: null, yearBuilt: null };
+    }
+  });
+
+  const [researchedHomes, setResearchedHomes] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('rh_researched_homes')) || [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [showResearchDrawer, setShowResearchDrawer] = useState(false);
+
+  const [seenTips, setSeenTips] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('rh_seen_tips')) || {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('rh_home_overrides', JSON.stringify(homeOverrides));
+  }, [homeOverrides]);
+
+  useEffect(() => {
+    localStorage.setItem('rh_researched_homes', JSON.stringify(researchedHomes));
+  }, [researchedHomes]);
+
+  useEffect(() => {
+    localStorage.setItem('rh_seen_tips', JSON.stringify(seenTips));
+  }, [seenTips]);
+
+  const triggerFirstClickTip = (tipKey, message, isReadyForTip = true) => {
+    // Only surface micro-tips after user is signed in and on the Pulse screen
+    if (!isReadyForTip || activeTab !== 'pulse' || seenTips[tipKey]) return;
+    setSeenTips((prev) => ({ ...prev, [tipKey]: true }));
+    alert(message);
+  };
+  const [dailyPulseIdx, setDailyPulseIdx] = useState(0);
+  const [leadClicks, setLeadClicks] = useState(19);
+  const [votedPostIds, setVotedPostIds] = useState([]);
+  const [upgradeFeed, setUpgradeFeed] = useState([
+    {
+      id: 'up-1',
+      author: 'Jordan & Taylor M.',
+      area: 'Aurora 80018',
+      title: 'Matte-Black Board & Batten Accent Wall',
+      cost: '$240 DIY',
+      xpEarned: 35,
+      votes: 48,
+      tag: 'Living Room',
+      comments: [
+        { id: 'cm-1', author: 'Sarah K.', text: 'Love the matte contrast! What paint sheen did you use?' },
+        { id: 'cm-2', author: 'Jordan & Taylor M.', text: 'Sherwin-Williams Iron Ore in Eggshell!' }
+      ]
+    },
+    {
+      id: 'up-2',
+      author: 'Chris D.',
+      area: 'Castle Rock 80104',
+      title: 'Full 3-Coat Epoxy Garage Floor + LED Strips',
+      cost: '$1,850 Pro',
+      xpEarned: 80,
+      votes: 63,
+      tag: 'Garage',
+      comments: [
+        { id: 'cm-3', author: 'Derrick H.', text: 'Cleanest garage on the block. Who did your epoxy?' }
+      ]
+    }
+  ]);
+
+  // V5 Social Hub: Comments, New Post & Phone Contact Sync
+  const [socialSubView, setSocialSubView] = useState('feed'); // 'feed' | 'invite'
+  const [expandedCommentsId, setExpandedCommentsId] = useState(null);
+  const [commentDraft, setCommentDraft] = useState('');
+  const [showNewPostModal, setShowNewPostModal] = useState(false);
+  const [newPostForm, setNewPostForm] = useState({ title: '', tag: 'Kitchen', cost: '' });
+  const [contactsSynced, setContactsSynced] = useState(false);
+  const [invitedContactIds, setInvitedContactIds] = useState([]);
+  const phoneContacts = [
+    { id: 'ct-1', name: 'Devon Brooks', note: 'Homeowner • Aurora', phone: '720-555-0112' },
+    { id: 'ct-2', name: 'Hannah Morales', note: 'First-Time Buyer • Denver', phone: '303-555-0167' },
+    { id: 'ct-3', name: 'Trevor Nguyen', note: 'Homeowner • Parker', phone: '720-555-0194' },
+    { id: 'ct-4', name: 'Rachel Kim', note: 'Pre-Buyer • Centennial', phone: '303-555-0142' }
+  ];
+
+  // V5 Pre-Buyer Readiness & Credit Score Estimator State
+  const [creditUtilPct, setCreditUtilPct] = useState(18);
+  const [onTimePct, setOnTimePct] = useState(99);
+  const [savedDownPayment, setSavedDownPayment] = useState(28500);
+  const downPaymentGoal = 35000;
+  const estCreditScore = useMemo(() => {
+    const base = 690;
+    const utilBonus = Math.round((30 - creditUtilPct) * 1.4);
+    const payBonus = Math.round((onTimePct - 90) * 4);
+    return Math.min(850, Math.max(540, base + utilBonus + payBonus));
+  }, [creditUtilPct, onTimePct]);
+
+  // UI & Pulse Helpers
+  const [lookupInput, setLookupInput] = useState('');
+  const [lookupToast, setLookupToast] = useState(null);
+  const [showAiGuessDetails, setShowAiGuessDetails] = useState(true);
+  const [refineModalOpen, setRefineModalOpen] = useState(false);
+  const [expandedComponentId, setExpandedComponentId] = useState(null);
+  const [costMode, setCostMode] = useState('compare');
+  const [tradeInEstValue, setTradeInEstValue] = useState(INITIAL_PROPERTIES[0].estimatedValue);
+
+  const [homeA, setHomeA] = useState({
+    label: 'Home A (Current Home)',
+    price: INITIAL_PROPERTIES[0].estimatedValue,
+    downPct: 20,
+    rate: 6.125,
+    county: 'Arapahoe',
+    hoa: 65,
+    insurance: 225
+  });
+  const [homeB, setHomeB] = useState({
+    label: 'Home B (Move-Up Option)',
+    price: 725000,
+    downPct: 20,
+    rate: 6.125,
+    county: 'Douglas',
+    hoa: 110,
+    insurance: 280
+  });
+  const [nextPlan, setNextPlan] = useState({
+    targetPrice: 750000,
+    sellingCostsPct: 6,
+    targetRate: 6.125,
+    county: 'Douglas',
+    hoa: 95
+  });
 
   // Tab 3: HomeFax, QR Tags & Vault State
   const [vaultSubView, setVaultSubView] = useState('homefax'); // 'homefax' | 'qrtags' | 'docs'
