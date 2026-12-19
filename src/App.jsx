@@ -1100,10 +1100,6 @@ export default function App() {
     () => properties.find((p) => p.id === selectedPropId) || null,
     [properties, selectedPropId]
   );
-  const currentOwnershipStatus = currentProperty
-  ? ownershipByPropId[currentProperty.id]
-  : null;
-const canEditProperty = currentOwnershipStatus === 'owned';
 
   const effectiveMetrics = useMemo(
     () =>
