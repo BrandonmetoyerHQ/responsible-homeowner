@@ -1,3 +1,6 @@
+// ==========================================
+// SECTION 01: IMPORTS & ICON DEPENDENCIES
+// ==========================================
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Home,
