@@ -299,103 +299,56 @@ const AGENT_PROFILES = {
 // No default or featured Colorado address is hardcoded here.
 // Populate properties dynamically via statewide search / property lookup API.
 const INITIAL_PROPERTIES = [];
+const DEFAULT_PROPERTY_SELECTION = INITIAL_PROPERTIES[0] ?? null;
 
 // ==========================================
 // SECTION 07A: OPTIONAL DEV / QA FIXTURES (UNUSED BY DEFAULT)
 // ==========================================
-// Keep sample records separated and opt-in only for local UI/QA testing.
-const DEV_SAMPLE_PROPERTIES = [
-  // --- Sample Fixture A (Non-Default QA Record) ---
-  {
-    id: 'fixture-co-a',
-    address: '',
-    shortName: 'Sample Home A',
-    cityZip: '',
-    county: '',
-    taxRate: 0,
-    yearBuilt: null,
-    sqft: null,
-    estimatedValue: 0,
-    loanBalance: 0,
-    interestRate: 0,
-    servicer: '',
-    servicerUrl: '',
-    escrowBalance: 0,
-    pmiMonthly: 0,
-    pmiDropMonths: 0,
-    healthScore: 0,
-    aiGuessSummary: {
-      buildEra: '',
-      permitStatus: '',
-      roofInsight: '',
-      hvacInsight: '',
-      exteriorInsight: ''
-    },
-    hailAlert: {
-      active: false,
-      distance: '',
-      date: '',
-      maxHailSize: '',
-      message: ''
-    },
-    recallMonitor: {
-      lastSweep: '',
-      watchedItems: '',
-      status: ''
-    },
-    components: [],
-    checklist: [],
-    homeFaxLedger: [],
-    qrTags: [],
-    documents: [],
-    warranties: []
+// Keep a single minimal shape reference for local search/API hydration tests.
+const EMPTY_PROPERTY_TEMPLATE = {
+  id: '',
+  address: '',
+  shortName: '',
+  cityZip: '',
+  county: '',
+  taxRate: 0,
+  yearBuilt: null,
+  sqft: null,
+  estimatedValue: 0,
+  loanBalance: 0,
+  interestRate: 0,
+  servicer: '',
+  servicerUrl: '',
+  escrowBalance: 0,
+  pmiMonthly: 0,
+  pmiDropMonths: 0,
+  healthScore: 0,
+  aiGuessSummary: {
+    buildEra: '',
+    permitStatus: '',
+    roofInsight: '',
+    hvacInsight: '',
+    exteriorInsight: ''
   },
-  // --- Sample Fixture B (Non-Default QA Record) ---
-  {
-    id: 'fixture-co-b',
-    address: '',
-    shortName: 'Sample Home B',
-    cityZip: '',
-    county: '',
-    taxRate: 0,
-    yearBuilt: null,
-    sqft: null,
-    estimatedValue: 0,
-    loanBalance: 0,
-    interestRate: 0,
-    servicer: '',
-    servicerUrl: '',
-    escrowBalance: 0,
-    pmiMonthly: 0,
-    pmiDropMonths: 0,
-    healthScore: 0,
-    aiGuessSummary: {
-      buildEra: '',
-      permitStatus: '',
-      roofInsight: '',
-      hvacInsight: '',
-      exteriorInsight: ''
-    },
-    hailAlert: {
-      active: false,
-      distance: '',
-      date: '',
-      maxHailSize: '',
-      message: ''
-    },
-    recallMonitor: {
-      lastSweep: '',
-      watchedItems: '',
-      status: ''
-    },
-    components: [],
-    checklist: [],
-    homeFaxLedger: [],
-    qrTags: [],
-    documents: [],
-    warranties: []
-  }
-];
+  hailAlert: {
+    active: false,
+    distance: '',
+    date: '',
+    maxHailSize: '',
+    message: ''
+  },
+  recallMonitor: {
+    lastSweep: '',
+    watchedItems: '',
+    status: ''
+  },
+  components: [],
+  checklist: [],
+  homeFaxLedger: [],
+  qrTags: [],
+  documents: [],
+  warranties: []
+};
 
 // --- AI CUSTOMER SERVICE TRIAGE INBOX SAMPLE DATA ---
 const INITIAL_AI_INBOX = [
