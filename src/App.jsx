@@ -2102,7 +2102,7 @@ export default function App() {
                       </p>
                       <p className={`text-[11px] tabular-nums ${ui.muted}`}>
                         {currentProperty?.county ? `${currentProperty?.county} County` : 'Colorado'}
-                        {currentProperty.yearBuilt ? ` • Built ${currentProperty.yearBuilt}` : ''}
+                        {currentProperty?.yearBuilt ? ` • Built ${currentProperty?.yearBuilt}` : ''}
                         {currentProperty.sqft ? ` • ${currentProperty.sqft.toLocaleString()} sq ft` : ''}
                       </p>
                     </>
@@ -2506,7 +2506,7 @@ export default function App() {
             const dailyPulseItems = [
               {
                 badge: 'Market Pulse',
-                text: `${currentProperty?.county} County homes built around ${currentProperty.yearBuilt} are holding steady value.`
+                text: `${currentProperty?.county} County homes built around ${currentProperty?.yearBuilt} are holding steady value.`
               },
               {
                 badge: 'Equity Watch',
@@ -3856,7 +3856,7 @@ const raw = e.target.value;
                 </button>
               </div>
               <p className={`text-[12px] leading-relaxed ${ui.muted}`}>
-                Public records estimated your system ages from your {currentProperty.yearBuilt} build year. Confirm any recent
+                Public records estimated your system ages from your {currentProperty?.yearBuilt} build year. Confirm any recent
                 upgrades to boost your Home Health Score:
               </p>
               <div className="space-y-2 text-[13px]">
