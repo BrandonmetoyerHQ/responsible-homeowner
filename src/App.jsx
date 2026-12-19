@@ -261,7 +261,9 @@ function getNextBestAction(appliances = []) {
   };
 }
 
-// --- AGENT PROFILES (MULTI-TENANT WHITE-LABEL SAAS PREVIEW) ---
+// ==========================================
+// SECTION 06: AGENT PROFILES (WHITE-LABEL SAAS)
+// ==========================================
 const AGENT_PROFILES = {
   brandon: {
     id: 'brandon',
@@ -291,387 +293,107 @@ const AGENT_PROFILES = {
   }
 };
 
-// --- V2 INITIAL PROPERTIES (DEFAULTING TO 21943 E 8TH AVE, AURORA 2023 BUILD) ---
-const INITIAL_PROPERTIES = [
+// ==========================================
+// SECTION 07: INITIAL PROPERTIES (COLORADO SEARCH-FIRST BASELINE)
+// ==========================================
+// No default or featured Colorado address is hardcoded here.
+// Populate properties dynamically via statewide search / property lookup API.
+const INITIAL_PROPERTIES = [];
+
+// ==========================================
+// SECTION 07A: OPTIONAL DEV / QA FIXTURES (UNUSED BY DEFAULT)
+// ==========================================
+// Keep sample records separated and opt-in only for local UI/QA testing.
+const DEV_SAMPLE_PROPERTIES = [
+  // --- Sample Fixture A (Non-Default QA Record) ---
   {
-    id: 'prop-aurora-8th',
-    address: '21943 E 8th Ave, Aurora, CO 80018',
-    shortName: '21943 E 8th Ave',
-    cityZip: 'Aurora, CO 80018',
-    county: 'Arapahoe',
-    taxRate: 0.0055,
-    yearBuilt: 2023,
-    sqft: 2490,
-    estimatedValue: 538000,
-    loanBalance: 442100,
-    interestRate: 6.125,
-    servicer: 'UWM (Your Mortgage Online)',
-    servicerUrl: 'https://www.yourmortgageonline.com',
-    escrowBalance: 3840,
-    pmiMonthly: 118,
-    pmiDropMonths: 14,
-    healthScore: 92,
+    id: 'fixture-co-a',
+    address: '',
+    shortName: 'Sample Home A',
+    cityZip: '',
+    county: '',
+    taxRate: 0,
+    yearBuilt: null,
+    sqft: null,
+    estimatedValue: 0,
+    loanBalance: 0,
+    interestRate: 0,
+    servicer: '',
+    servicerUrl: '',
+    escrowBalance: 0,
+    pmiMonthly: 0,
+    pmiDropMonths: 0,
+    healthScore: 0,
     aiGuessSummary: {
-      buildEra: '2023 Modern Production Build (3 Yrs Old)',
-      permitStatus: 'Original 2023 CO Certificate of Occupancy Verified • 0 Post-Close Structural Permits',
-      roofInsight: 'Architectural Shingle Roof (~3 yrs old • ~22 yrs remaining life)',
-      hvacInsight: 'High-Efficiency 96% Furnace & 14-SEER A/C (~3 yrs old • Active Mfr Parts Warranty)',
-      exteriorInsight: 'Builder-grade exterior caulking & south/west trim nearing 3–5 yr UV touch-up window'
+      buildEra: '',
+      permitStatus: '',
+      roofInsight: '',
+      hvacInsight: '',
+      exteriorInsight: ''
     },
     hailAlert: {
       active: false,
-      distance: '4.1 mi',
-      date: 'Weekly NOAA Sweep',
-      maxHailSize: '0.25"',
-      message: 'NOAA Radar Clear: No damaging hail swaths within 3 miles of 80018 in the past 7 days.'
+      distance: '',
+      date: '',
+      maxHailSize: '',
+      message: ''
     },
     recallMonitor: {
-      lastSweep: 'Monday 6:00 AM MT (Cloud Grokbot)',
-      watchedItems: '2023–2026 Whirlpool Gas Range, Rheem 50-Gal Heater, Carrier 96% Furnace',
-      status: '0 Active CPSC Recalls Matched'
+      lastSweep: '',
+      watchedItems: '',
+      status: ''
     },
-    components: [
-      {
-        id: 'roof',
-        name: 'Architectural Shingle Roof (2023)',
-        icon: 'roof',
-        ageYears: 3,
-        lifespanYears: 25,
-        estCostLow: 14200,
-        estCostHigh: 17500,
-        estAvg: 15800,
-        status: 'Healthy',
-        breakdown: [
-          { item: 'Class 4 Impact Shingle Upgrade (Future)', cost: '$9,200' },
-          { item: 'Tear-Off, Synthetic Felt & Ridge Vent', cost: '$4,100' },
-          { item: 'Arapahoe County Permit & Disposal', cost: '$2,500' }
-        ],
-        note: '3 years into 25-year lifespan. Recommend annual post-hail drone check each June.'
-      },
-      {
-        id: 'hvac',
-        name: '96% AFUE Furnace & Central A/C',
-        icon: 'hvac',
-        ageYears: 3,
-        lifespanYears: 16,
-        estCostLow: 8200,
-        estCostHigh: 10800,
-        estAvg: 9500,
-        status: 'Healthy',
-        breakdown: [
-          { item: 'High-Efficiency Two-Stage Furnace', cost: '$4,600' },
-          { item: '3.5-Ton Condenser & Evaporator Coil', cost: '$3,400' },
-          { item: 'Labor, Line Flush & Smart Thermostat', cost: '$1,500' }
-        ],
-        note: 'Builder 1-yr labor warranty expired; 10-yr manufacturer parts warranty active.'
-      },
-      {
-        id: 'water-heater',
-        name: '50-Gal Power Vent Water Heater',
-        icon: 'water',
-        ageYears: 3,
-        lifespanYears: 12,
-        estCostLow: 2100,
-        estCostHigh: 2750,
-        estAvg: 2400,
-        status: 'Healthy',
-        breakdown: [
-          { item: '50-Gal Power Vent Unit + Expansion Tank', cost: '$1,550' },
-          { item: 'Installation, Haul-Away & Permit', cost: '$850' }
-        ],
-        note: 'Annual tank flush keeps efficiency high and protects 6-yr manufacturer tank warranty.'
-      },
-      {
-        id: 'paint',
-        name: 'Exterior Trim & Caulking',
-        icon: 'paint',
-        ageYears: 3,
-        lifespanYears: 7,
-        estCostLow: 3800,
-        estCostHigh: 4900,
-        estAvg: 4350,
-        status: 'Monitor',
-        breakdown: [
-          { item: 'South/West Window & Siding Re-Caulk', cost: '$950' },
-          { item: 'Full 2-Coat UV Acrylic Exterior Paint', cost: '$3,400' }
-        ],
-        note: 'Builder-grade paint in Colorado sun typically needs preventive trim caulking around Year 3–4.'
-      }
-    ],
-    checklist: [
-      { id: 'c1', task: 'Install MERV-11 furnace filter (20x25x4) & log in HomeFax ($28)', due: 'Month 1', done: true },
-      { id: 'c2', task: 'Attach Closing Gift QR tag to Main Water Shutoff Valve ($0)', due: 'Month 1', done: true },
-      { id: 'c3', task: 'Swap fridge water filter & test sump pump float ($45)', due: 'Month 2', done: false },
-      { id: 'c4', task: 'Flush 50-gal water heater sediment & inspect anode rod ($0–$140)', due: 'Month 2', done: false },
-      { id: 'c5', task: 'Re-caulk south/west exterior window trim before winter ($180)', due: 'Month 3', done: false }
-    ],
-    homeFaxLedger: [
-      {
-        id: 'hf-1',
-        tier: 'gold',
-        tierLabel: 'Municipal Permit Verified',
-        date: 'Aug 18, 2023',
-        title: 'Certificate of Occupancy & Final Mechanical/Electrical Sign-Off',
-        vendor: 'City of Aurora Building Division • Permit #2023-119402',
-        cost: 'Included in Build',
-        notes: '200-Amp service, radon passive stack, and Class-A roof assembly passed final inspection.'
-      },
-      {
-        id: 'hf-2',
-        tier: 'green',
-        tierLabel: 'AI Receipt & Geo-Verified',
-        date: 'Oct 04, 2026',
-        title: 'Annual Fall Furnace Combustion & A/C Coil Service',
-        vendor: 'High Plains Comfort HVAC • Invoice #HP-9941',
-        cost: '$119',
-        notes: 'Heat exchanger verified intact; static pressure 0.48 in WC; MERV-11 filter installed.'
-      },
-      {
-        id: 'hf-3',
-        tier: 'blue',
-        tierLabel: 'Owner-Logged DIY',
-        date: 'Apr 12, 2026',
-        title: '6-Month HVAC MERV-11 Filter & Fridge Cartridge Swap',
-        vendor: 'Homeowner Maintenance Log (Photo Attached)',
-        cost: '$64',
-        notes: 'Replaced 20x25x4 pleated media filter and Whirlpool Everydrop Filter 1.'
-      }
-    ],
-    qrTags: [
-      {
-        id: 'tag-shutoff',
-        tagNumber: 'TAG #01',
-        location: 'Main Water Shutoff Valve',
-        locationDetail: 'Basement Utility Room • North Wall behind Access Panel',
-        emergencyAction: 'Turn red quarter-turn ball valve 90° clockwise until perpendicular to pipe.',
-        recallStatus: 'No Active Recalls • Brass Quarter-Turn Valve',
-        proName: 'High Plains Comfort Plumbing',
-        proPhone: '303-555-0148'
-      },
-      {
-        id: 'tag-furnace',
-        tagNumber: 'TAG #02',
-        location: 'Carrier 96% Gas Furnace',
-        locationDetail: 'Basement Mechanical Closet • Model #59TP6B080V17',
-        emergencyAction: 'Filter Size: 20x25x4 MERV-11 (Replace every 6 months). Red switch on side cuts power.',
-        recallStatus: 'CPSC Recall Check: Clear (Last audited Mon 6:00 AM)',
-        proName: 'High Plains Comfort HVAC',
-        proPhone: '303-555-0148'
-      },
-      {
-        id: 'tag-range',
-        tagNumber: 'TAG #03',
-        location: '2023 Whirlpool Gas Range',
-        locationDetail: 'Kitchen Island • Model #WFG550S0LZ (2023–2026 Series)',
-        emergencyAction: 'Gas shutoff valve located directly behind bottom warming drawer.',
-        recallStatus: 'CPSC Weekly Sweep: Clear • 0 Recalls on 2023–2026 Series',
-        proName: 'Whirlpool Warranty Concierge',
-        proPhone: '866-698-2538'
-      }
-    ],
-    documents: [
-      {
-        id: 'doc-1',
-        category: 'Closing & Title',
-        title: 'Final Closing Disclosure (CD) & Owner Title Policy',
-        date: 'Sep 22, 2023',
-        size: '1.6 MB • Offline Cached',
-        summary: 'Purchase Price: $515,000 | Starting Loan: $463,500 | UWM Conventional 30-Yr Fixed at 6.125%.',
-        highlights: ['Original ALTA Owner Title Policy #CO-992041 active', 'Builder 10-Yr Structural Warranty certificate attached']
-      },
-      {
-        id: 'doc-2',
-        category: 'Earnest & Wires',
-        title: 'Earnest Money & Closing Wire Confirmation',
-        date: 'Aug 29, 2023',
-        size: '390 KB • Verified Receipt',
-        summary: '$7,500 Earnest Money wire verified with Land Title Guarantee Company.',
-        highlights: ['Credited in full on Closing Disclosure Page 3']
-      },
-      {
-        id: 'doc-3',
-        category: 'Inspection',
-        title: '11-Month Builder Warranty & Sewer Scope Report',
-        date: 'Aug 14, 2024',
-        size: '5.4 MB • AI Parsed',
-        summary: 'SDR-35 PVC main sewer line clear with zero bellies. Radon test: 1.8 pCi/L.',
-        highlights: ['Builder re-graded east side yard swale under warranty', 'Roof flashing sealed and verified']
-      },
-      {
-        id: 'doc-4',
-        category: 'Appraisal',
-        title: 'Uniform Residential Appraisal & Current Equity Update',
-        date: 'Sep 12, 2023',
-        size: '2.9 MB • Lender Copy',
-        summary: 'Original Appraised Value: $518,000 | Current Est. Value: $538,000 (+$95,900 Gross Equity).',
-        highlights: ['Projected 80% LTV PMI removal milestone in 14 months']
-      }
-    ],
-    warranties: [
-      {
-        id: 'w-1',
-        appliance: '2023 Whirlpool 5-Burner Gas Range',
-        serial: 'WFG550S0LZ-23901',
-        installed: 'Sep 2023',
-        expires: 'Sep 2028',
-        daysRemaining: 642,
-        coverage: '5-Yr Extended Protection + CPSC Recall Watch',
-        alertEnabled: true
-      },
-      {
-        id: 'w-2',
-        appliance: 'Carrier Performance 96% Gas Furnace',
-        serial: 'CRR-59TP6-88412',
-        installed: 'Aug 2023',
-        expires: 'Aug 2033',
-        daysRemaining: 2435,
-        coverage: '10-Yr Registered Parts / Lifetime Heat Exchanger',
-        alertEnabled: true
-      },
-      {
-        id: 'w-3',
-        appliance: 'Rheem 50-Gal Power Vent Water Heater',
-        serial: 'RHN-2023-77410',
-        installed: 'Aug 2023',
-        expires: 'Aug 2029',
-        daysRemaining: 974,
-        coverage: '6-Yr Tank & Parts Warranty',
-        alertEnabled: true
-      }
-    ]
+    components: [],
+    checklist: [],
+    homeFaxLedger: [],
+    qrTags: [],
+    documents: [],
+    warranties: []
   },
+  // --- Sample Fixture B (Non-Default QA Record) ---
   {
-    id: 'prop-castlerock',
-    address: '277 S Larkspur Dr, Castle Rock, CO 80104',
-    shortName: '277 S Larkspur Dr',
-    cityZip: 'Castle Rock, CO 80104',
-    county: 'Douglas',
-    taxRate: 0.0058,
-    yearBuilt: 2018,
-    sqft: 3420,
-    estimatedValue: 745000,
-    loanBalance: 510000,
-    interestRate: 5.75,
-    servicer: 'UWM (Your Mortgage Online)',
-    servicerUrl: 'https://www.yourmortgageonline.com',
-    escrowBalance: 4920,
+    id: 'fixture-co-b',
+    address: '',
+    shortName: 'Sample Home B',
+    cityZip: '',
+    county: '',
+    taxRate: 0,
+    yearBuilt: null,
+    sqft: null,
+    estimatedValue: 0,
+    loanBalance: 0,
+    interestRate: 0,
+    servicer: '',
+    servicerUrl: '',
+    escrowBalance: 0,
     pmiMonthly: 0,
     pmiDropMonths: 0,
-    healthScore: 94,
+    healthScore: 0,
     aiGuessSummary: {
-      buildEra: '2018 Custom Two-Story (8 Yrs Old)',
-      permitStatus: '2024 Tankless Water Heater Permit Verified • Roof Original 2018',
-      roofInsight: 'Concrete Tile / Class 4 Roof (~8 yrs old • ~22 yrs remaining life)',
-      hvacInsight: 'Dual-Zone HVAC (~8 yrs old • Mid-life peak efficiency)',
-      exteriorInsight: 'Stucco & Elastomeric Trim sealed in 2022'
+      buildEra: '',
+      permitStatus: '',
+      roofInsight: '',
+      hvacInsight: '',
+      exteriorInsight: ''
     },
     hailAlert: {
-      active: true,
-      distance: '1.9 mi',
-      date: '48 Hrs Ago',
-      maxHailSize: '1.25"',
-      message: 'Hail swath tracked 1.9 mi north of 80104. Tap below for a complimentary drone & ridge-cap audit.'
+      active: false,
+      distance: '',
+      date: '',
+      maxHailSize: '',
+      message: ''
     },
     recallMonitor: {
-      lastSweep: 'Monday 6:00 AM MT (Cloud Grokbot)',
-      watchedItems: 'Navien NPE-240A2 Tankless, Bosch 800 Dishwasher, Lennox Dual-Zone',
-      status: '0 Active CPSC Recalls Matched'
+      lastSweep: '',
+      watchedItems: '',
+      status: ''
     },
-    components: [
-      {
-        id: 'roof',
-        name: 'Class 4 Impact Shingle / Tile Roof',
-        icon: 'roof',
-        ageYears: 8,
-        lifespanYears: 25,
-        estCostLow: 21000,
-        estCostHigh: 26500,
-        estAvg: 23800,
-        status: 'Monitor',
-        breakdown: [
-          { item: 'Ridge Cap & Flashing Hail Inspection', cost: '$0 (Free)' },
-          { item: 'Full Class 4 Replacement Est.', cost: '$23,800' }
-        ],
-        note: 'Recent hail within 1.9 miles—document roof condition now while claim window is fresh.'
-      },
-      {
-        id: 'hvac',
-        name: 'Dual-Zone Lennox HVAC',
-        icon: 'hvac',
-        ageYears: 8,
-        lifespanYears: 16,
-        estCostLow: 11000,
-        estCostHigh: 14500,
-        estAvg: 12800,
-        status: 'Healthy',
-        breakdown: [{ item: 'Dual-Zone Damper & Furnace System', cost: '$12,800' }],
-        note: 'Operating smoothly.'
-      },
-      {
-        id: 'water-heater',
-        name: 'Navien NPE-240A2 Tankless Heater',
-        icon: 'water',
-        ageYears: 2,
-        lifespanYears: 20,
-        estCostLow: 3800,
-        estCostHigh: 4600,
-        estAvg: 4200,
-        status: 'Healthy',
-        breakdown: [{ item: 'Condensing Tankless Unit + Descale Kit', cost: '$4,200' }],
-        note: 'Installed 2024 with Douglas County permit.'
-      }
-    ],
-    checklist: [
-      { id: 'cr1', task: 'Schedule free hail drone check after 80104 storm swath ($0)', due: 'Immediate', done: false },
-      { id: 'cr2', task: 'Annual vinegar flush on Navien tankless heater ($135)', due: 'Month 1', done: true }
-    ],
-    homeFaxLedger: [
-      {
-        id: 'hf-cr1',
-        tier: 'gold',
-        tierLabel: 'Municipal Permit Verified',
-        date: 'May 19, 2024',
-        title: 'Navien Tankless Water Heater & Gas Line Upgrade',
-        vendor: 'Douglas County Building Dept • Permit #DG-2024-8821',
-        cost: '$4,150',
-        notes: 'Dedicated PVC intake/exhaust and recirculation loop inspected.'
-      }
-    ],
-    qrTags: [
-      {
-        id: 'tag-cr1',
-        tagNumber: 'TAG #01',
-        location: 'Main Water Shutoff & PRV Valve',
-        locationDetail: 'Finished Basement Utility Closet',
-        emergencyAction: 'Close blue ball valve above pressure-reducing valve.',
-        recallStatus: 'Clear • Replaced 2024',
-        proName: 'High Plains Comfort Plumbing',
-        proPhone: '303-555-0148'
-      }
-    ],
-    documents: [
-      {
-        id: 'doc-cr1',
-        category: 'Closing & Title',
-        title: 'Douglas County Closing Disclosure & Deed',
-        date: 'Jun 11, 2021',
-        size: '2.1 MB • Offline Cached',
-        summary: 'Purchase Price: $665,000 | Est. Current Value: $745,000 | Equity: $235,000.',
-        highlights: ['No PMI (>31% equity verified)', 'HOA status letter archived']
-      }
-    ],
-    warranties: [
-      {
-        id: 'w-cr1',
-        appliance: 'Navien NPE-240A2 Tankless Water Heater',
-        serial: 'NVN-2024-99410',
-        installed: 'May 2024',
-        expires: 'May 2039',
-        daysRemaining: 4530,
-        coverage: '15-Yr Heat Exchanger Warranty',
-        alertEnabled: true
-      }
-    ]
+    components: [],
+    checklist: [],
+    homeFaxLedger: [],
+    qrTags: [],
+    documents: [],
+    warranties: []
   }
 ];
 
