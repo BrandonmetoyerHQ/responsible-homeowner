@@ -2088,17 +2088,34 @@ export default function App() {
           {/* Multi-Property Switcher Dropdown */}
           <div className="relative">
             <button
-              onClick={() => setShowPropDropdown((prev) => !prev)}
+              type="button"
+              onClick={() => setShowSearchScreen(true)}
               className={`w-full flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-left transition cursor-pointer ${ui.nested} ${ui.hover}`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <MapPin className={`w-4 h-4 shrink-0 ${ui.emerald}`} strokeWidth={1.75} />
                 <div className="truncate">
-                  <p className={`text-[13px] font-semibold truncate ${ui.text}`}>{currentProperty.address}</p>
-                  <p className={`text-[11px] tabular-nums ${ui.muted}`}>
-                    {currentProperty.county} County • Built {currentProperty.yearBuilt} •{' '}
-                    {currentProperty.sqft.toLocaleString()} sq ft
-                  </p>
+                  {currentProperty ? (
+                    <>
+                      <p className={`text-[13px] font-semibold truncate ${ui.text}`}>
+                        {currentProperty.address}
+                      </p>
+                      <p className={`text-[11px] tabular-nums ${ui.muted}`}>
+                        {currentProperty.county ? `${currentProperty.county} County` : 'Colorado'}
+                        {currentProperty.yearBuilt ? ` • Built ${currentProperty.yearBuilt}` : ''}
+                        {currentProperty.sqft ? ` • ${currentProperty.sqft.toLocaleString()} sq ft` : ''}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className={`text-[13px] font-semibold truncate ${ui.text}`}>
+                        Search a Colorado property
+                      </p>
+                      <p className={`text-[11px] ${ui.muted}`}>
+                        Tap to enter an address
+                      </p>
+                    </>
+                  )}
                 </div>
               </div>
               <ChevronDown
@@ -2118,7 +2135,7 @@ export default function App() {
                       setShowPropDropdown(false);
                     }}
                     className={`w-full px-3.5 py-3 text-left flex items-center justify-between border-b ${ui.dividerSoft} ${ui.hover} transition cursor-pointer ${
-                      prop.id === currentProperty.id ? (isLight ? 'bg-emerald-50/60' : 'bg-emerald-400/[0.06]') : ''
+                      prop.id === currentProperty?.id ? (isLight ? 'bg-emerald-50/60' : 'bg-emerald-400/[0.06]') : ''
                     }`}
                   >
                     <div className="min-w-0 pr-2">
@@ -2127,7 +2144,7 @@ export default function App() {
                         Est. Value {formatCurrency(prop.estimatedValue)} • Score {prop.healthScore}/100
                       </p>
                     </div>
-                    {prop.id === currentProperty.id && <Check className={`w-4 h-4 shrink-0 ${ui.emerald}`} />}
+                    {prop.id === currentProperty?.id && <Check className={`w-4 h-4 shrink-0 ${ui.emerald}`} />}
                   </button>
                 ))}
                 <button
