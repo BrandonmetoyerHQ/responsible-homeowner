@@ -73,6 +73,9 @@ import {
   Lock,
   KeyRound
 } from 'lucide-react';
+// ==========================================
+// SECTION 02: PWA INSTALL PROMPT COMPONENT
+// ==========================================
 
 function InstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState(null);
