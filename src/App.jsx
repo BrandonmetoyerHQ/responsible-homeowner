@@ -1125,7 +1125,7 @@ export default function App() {
     setHomeA((prev) => ({
       ...prev,
       price: effectiveMetrics.effectiveValue,
-      county: currentProperty.county
+      county: currentProperty?.county
     }));
   }, [currentProperty, effectiveMetrics.effectiveValue]);
   // --- TRADE-IN (INSTANT CASH OFFER) VS FULL RETAIL LISTING MATH ---
@@ -2101,7 +2101,7 @@ export default function App() {
                         {currentProperty.address}
                       </p>
                       <p className={`text-[11px] tabular-nums ${ui.muted}`}>
-                        {currentProperty.county ? `${currentProperty.county} County` : 'Colorado'}
+                        {currentProperty?.county ? `${currentProperty?.county} County` : 'Colorado'}
                         {currentProperty.yearBuilt ? ` • Built ${currentProperty.yearBuilt}` : ''}
                         {currentProperty.sqft ? ` • ${currentProperty.sqft.toLocaleString()} sq ft` : ''}
                       </p>
@@ -2506,7 +2506,7 @@ export default function App() {
             const dailyPulseItems = [
               {
                 badge: 'Market Pulse',
-                text: `${currentProperty.county} County homes built around ${currentProperty.yearBuilt} are holding steady value.`
+                text: `${currentProperty?.county} County homes built around ${currentProperty.yearBuilt} are holding steady value.`
               },
               {
                 badge: 'Equity Watch',
@@ -2944,7 +2944,7 @@ export default function App() {
                       {formatCurrency(currentProperty.estimatedValue)}
                     </p>
                     <p className={`text-[11px] mt-1 tabular-nums ${ui.emerald}`}>
-                      {currentProperty.county} Tax: ~
+                      {currentProperty?.county} Tax: ~
                       {formatCurrency((currentProperty.estimatedValue * currentProperty.taxRate) / 12)}/mo
                     </p>
                   </div>
