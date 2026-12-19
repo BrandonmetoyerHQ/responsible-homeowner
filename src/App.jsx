@@ -1119,6 +1119,7 @@ export default function App() {
 
   // Sync calculators when property switches
   useEffect(() => {
+    if (!currentProperty) return;
     setTradeInEstValue(effectiveMetrics.effectiveValue);
     setHomeA((prev) => ({
       ...prev,
@@ -1147,7 +1148,7 @@ export default function App() {
       retailNetAfterPayoff,
       netAdvantage
     };
-  }, [tradeInEstValue, currentProperty.loanBalance]);
+  }, [tradeInEstValue, currentProperty?.loanBalance]);
 
   // --- MORTGAGE & TRUE COST-TO-OWN MATH ---
   const calcMonthly = (scenario) => {
@@ -1177,6 +1178,9 @@ export default function App() {
   const metricsB = useMemo(() => calcMonthly(homeB), [homeB]);
 
   const nextPurchaseMetrics = useMemo(() => {
+    if (!currentProperty) {
+      return { sellingCosts: 0, netProceeds: 0, downPct: 20, total: 0 };
+    }
     const sellingCosts = currentProperty.estimatedValue * (nextPlan.sellingCostsPct / 100);
     const netProceeds = Math.max(0, currentProperty.estimatedValue - currentProperty.loanBalance - sellingCosts);
     const downPct =
@@ -1448,8 +1452,8 @@ export default function App() {
     }
   };
 
-  const completedTasksCount = currentProperty.checklist.filter((c) => c.done).length;
-  const checklistPct = Math.round((completedTasksCount / Math.max(1, currentProperty.checklist.length)) * 100);
+  const completedTasksCount = currentProperty?.checklist?.filter((c) => c.done).length ?? 0;
+  const checklistPct = Math.round((completedTasksCount / Math.max(1, currentProperty?.checklist?.length ?? 0)) * 100);
 
   const filteredPros = useMemo(() => {
     return LOCAL_PROS.filter((pro) => {
@@ -1463,11 +1467,13 @@ export default function App() {
   }, [proCategory, proSearch]);
 
   const filteredDocs = useMemo(() => {
+    if (!currentProperty) return [];
     if (vaultFilter === 'All') return currentProperty.documents;
     return currentProperty.documents.filter((d) => d.category === vaultFilter);
   }, [currentProperty, vaultFilter]);
 
   const filteredHomeFax = useMemo(() => {
+    if (!currentProperty) return [];
     if (homeFaxFilter === 'all') return currentProperty.homeFaxLedger;
     return currentProperty.homeFaxLedger.filter((item) => item.tier === homeFaxFilter);
   }, [currentProperty, homeFaxFilter]);
@@ -1650,10 +1656,10 @@ export default function App() {
   // --- V6: DECLUTTERED PULSE — NEXT BEST ACTION ---
   const hourNow = new Date().getHours();
   const greetingLine = `${hourNow < 12 ? 'Good morning' : hourNow < 18 ? 'Good afternoon' : 'Good evening'} • ${
-    currentProperty.cityZip
+    currentProperty?.cityZip || 'Colorado'
   }`;
-  const firstOpenTask = currentProperty.checklist.find((t) => !t.done);
-  const nextBestAction = currentProperty.hailAlert.active
+  const firstOpenTask = currentProperty?.checklist?.find((t) => !t.done);
+  const nextBestAction = currentProperty?.hailAlert?.active
     ? {
         isHail: true,
         title: `Hail tracked ${currentProperty.hailAlert.distance} away — lock in a free roof & insurance check.`,
