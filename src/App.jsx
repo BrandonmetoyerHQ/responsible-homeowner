@@ -1710,7 +1710,7 @@ export default function App() {
     if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [activeTab, pulseView]);
 
-  if (!currentProperty) {
+  if (isAuthed && !currentProperty) {
     const handleSearchSubmit = (e) => {
       e.preventDefault();
       const cleaned = addressSearchInput.trim();
