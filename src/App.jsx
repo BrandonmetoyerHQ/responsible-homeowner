@@ -278,18 +278,19 @@ const AGENT_PROFILES = {
     footerText:
       'Brandon Metoyer | Colorado Licensed Real Estate Broker, Metoyer Estate LLC with eXp Realty | Mortgage Loan Originator, Central Park Mortgage, NMLS #2055356 | Equal Housing Opportunity.'
   },
-  jamie: {
-    id: 'jamie',
+  // --- Generic White-Label Template (Replaced by Agent Onboarding) ---
+  partner_template: {
+    id: 'partner_template',
     isWhiteLabelDemo: true,
-    name: 'Jamie Kennedy',
-    initials: 'JK',
-    roleLine1: 'Denver Metro Realtor® • Mile High Summit Realty (White-Label SaaS)',
-    roleLine2: 'Powered by The Responsible Homeowner Platform • Partner Lender Eligible',
-    shortTitle: 'Jamie Kennedy — Denver Realtor',
-    phone: '303-555-0188',
-    directoryTitle: "Jamie's Vetted Denver Pro Network",
+    name: 'Partner Agent',
+    initials: 'PA',
+    roleLine1: 'Licensed Real Estate Broker • Brokerage Name',
+    roleLine2: 'Powered by The Responsible Homeowner Platform',
+    shortTitle: 'Partner Agent • White-Label Portal',
+    phone: '',
+    directoryTitle: 'Vetted Local Pro Network',
     footerText:
-      'Jamie Kennedy | Licensed Colorado Real Estate Broker, Mile High Summit Realty | White-Label Client Portal powered by The Responsible Homeowner SaaS | Equal Housing Opportunity.'
+      'Licensed Real Estate Broker | White-Label Client Portal powered by The Responsible Homeowner | Equal Housing Opportunity.'
   }
 };
 
