@@ -1738,6 +1738,7 @@ export default function App() {
         pmiMonthly: 0,
         pmiDropMonths: 0,
         healthScore: null,
+        hailAlert: { active: false, distance: '' }, // <-- prevents the crash
         overrides: {},
         components: [],
         checklist: [],
