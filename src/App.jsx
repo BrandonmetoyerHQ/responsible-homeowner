@@ -1095,7 +1095,7 @@ export default function App() {
   const activeAgent = AGENT_PROFILES[activeAgentKey] || AGENT_PROFILES.brandon;
 
   const currentProperty = useMemo(
-    () => properties.find((p) => p.id === selectedPropId) || properties[0],
+    () => properties.find((p) => p.id === selectedPropId) || null,
     [properties, selectedPropId]
   );
 
@@ -1125,13 +1125,16 @@ export default function App() {
     }));
   }, [currentProperty, effectiveMetrics.effectiveValue]);
   // --- TRADE-IN (INSTANT CASH OFFER) VS FULL RETAIL LISTING MATH ---
-  const tradeInComparison = useMemo(() => {
+    const tradeInComparison = useMemo(() => {
     const cashGrossOffer = Math.round(tradeInEstValue * 0.875);
     const cashFeesAndRepairs = Math.round(cashGrossOffer * 0.065);
-    const cashNetAfterPayoff = cashGrossOffer - cashFeesAndRepairs - currentProperty.loanBalance;
+    const payoffBalance = effectiveMetrics.hasMortgageData
+      ? effectiveMetrics.mortgageBalance
+      : (currentProperty?.loanBalance ?? 0);
+    const cashNetAfterPayoff = cashGrossOffer - cashFeesAndRepairs - payoffBalance;
     const retailSalePrice = tradeInEstValue;
     const retailClosingCosts = Math.round(retailSalePrice * 0.065);
-    const retailNetAfterPayoff = retailSalePrice - retailClosingCosts - currentProperty.loanBalance;
+    const retailNetAfterPayoff = retailSalePrice - retailClosingCosts - payoffBalance;
     const netAdvantage = retailNetAfterPayoff - cashNetAfterPayoff;
     return {
       cashGrossOffer,
