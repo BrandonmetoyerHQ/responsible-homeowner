@@ -294,7 +294,9 @@ const AGENT_PROFILES = {
   }
 };
 
-// --- V2 INITIAL PROPERTIES (DEFAULTING TO 21943 E 8TH AVE, AURORA 2023 BUILD) ---
+// ==========================================
+// SECTION 07: INITIAL PROPERTIES (SEARCH-FIRST SEED — REMOVE HARDCODED DEFAULT AFTER LABELING)
+// ==========================================
 const INITIAL_PROPERTIES = [
   {
     id: 'prop-aurora-8th',
@@ -878,9 +880,16 @@ export default function App() {
   const [themeMode, setThemeMode] = useState('light'); // 'light' (Quiet Luxury) | 'dark' (Midnight Obsidian)
   const [activeAgentKey, setActiveAgentKey] = useState('brandon'); // 'brandon' | 'jamie'
   const [properties, setProperties] = useState(INITIAL_PROPERTIES);
-  const [selectedPropId, setSelectedPropId] = useState(INITIAL_PROPERTIES[0].id);
+  const [selectedPropId, setSelectedPropId] = useState(INITIAL_PROPERTIES[0]?.id ?? null);
+  const [ownershipByPropId, setOwnershipByPropId] = useState({});
+  const [showOwnershipModal, setShowOwnershipModal] = useState(false);
   const [showPropDropdown, setShowPropDropdown] = useState(false);
   const [showInstallBanner, setShowInstallBanner] = useState(true);
+
+  const currentOwnershipStatus = selectedPropId
+  ? ownershipByPropId[selectedPropId] ?? null
+  : null;
+  const canEditProperty = currentOwnershipStatus === 'owned';
 
   // Dual-Score Engine: Rolling 0-100 Grade + Uncapped Lifetime XP & Streak (Zeroed Baseline)
   const [homeXp, setHomeXp] = useState(0);
