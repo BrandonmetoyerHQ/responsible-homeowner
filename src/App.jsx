@@ -885,6 +885,8 @@ export default function App() {
   const [showOwnershipModal, setShowOwnershipModal] = useState(false);
   const [showPropDropdown, setShowPropDropdown] = useState(false);
   const [showInstallBanner, setShowInstallBanner] = useState(true);
+  const [addressSearchInput, setAddressSearchInput] = useState('');
+  const [searchError, setSearchError] = useState('');
 
   const currentOwnershipStatus = selectedPropId
   ? ownershipByPropId[selectedPropId] ?? null
@@ -1694,8 +1696,111 @@ export default function App() {
     if (mainScrollRef.current) mainScrollRef.current.scrollTop = 0;
   }, [activeTab, pulseView]);
 
+  if (!currentProperty) {
+    const handleSearchSubmit = (e) => {
+      e.preventDefault();
+      const cleaned = addressSearchInput.trim();
+      if (!cleaned) {
+        setSearchError('Enter a Colorado street address, city, or ZIP to begin.');
+        return;
+      }
+
+      const newId = `search-${Date.now()}`;
+      const newProperty = {
+        id: newId,
+        address: cleaned,
+        shortName: cleaned.split(',')[0],
+        cityZip: '',
+        county: '',
+        taxRate: 0.0055,
+        yearBuilt: null,
+        sqft: null,
+        estimatedValue: 0,
+        loanBalance: 0,
+        interestRate: 0,
+        servicer: '',
+        servicerUrl: '',
+        escrowBalance: 0,
+        pmiMonthly: 0,
+        pmiDropMonths: 0,
+        healthScore: null,
+        overrides: {},
+        components: [],
+        checklist: [],
+        homeFaxLedger: [],
+        warranties: [],
+        documents: [],
+        qrTags: [],
+        aiGuessSummary: {}
+      };
+
+      setSearchError('');
+      setProperties((prev) => [newProperty, ...prev]);
+      setSelectedPropId(newId);
+      setShowOwnershipModal(true);
+    };
+
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6">
+        <form onSubmit={handleSearchSubmit} className="w-full max-w-xl space-y-4">
+          <h1 className="text-2xl font-semibold">Search Any Colorado Property</h1>
+          <p className="text-sm opacity-80">
+            No default home is loaded. Search an address to pull up its workspace.
+          </p>
+          <input
+            type="text"
+            value={addressSearchInput}
+            onChange={(e) => setAddressSearchInput(e.target.value)}
+            placeholder="e.g., 1483 Wingfeather Ct, Castle Rock, CO"
+            className="w-full border rounded px-3 py-2"
+          />
+          {searchError && <p className="text-sm text-red-600">{searchError}</p>}
+          <button type="submit" className="px-4 py-2 rounded bg-black text-white">
+            Continue to Property
+          </button>
+        </form>
+      </div>
+    );
+  }
+
   return (
-    <div
+    <div className={`min-h-screen flex flex-col ${themeMode === 'dark' ? 'bg-zinc-950 text-zinc-100' : 'bg-[#F8F6F1] text-zinc-900'}`}>
+      {showOwnershipModal && currentProperty && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="max-w-md w-full rounded-xl bg-white p-6 space-y-4">
+            <h2 className="text-lg font-semibold">Do you own this property?</h2>
+            <p className="text-sm opacity-80">{currentProperty.address}</p>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setOwnershipByPropId((prev) => ({
+                    ...prev,
+                    [currentProperty.id]: 'owned',
+                  }));
+                  setShowOwnershipModal(false);
+                }}
+                className="flex-1 px-4 py-2 rounded bg-black text-white"
+              >
+                I Own It (Full Edit)
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setOwnershipByPropId((prev) => ({
+                    ...prev,
+                    [currentProperty.id]: 'research',
+                  }));
+                  setShowOwnershipModal(false);
+                }}
+                className="flex-1 px-4 py-2 rounded border"
+              >
+                Just Researching (Read-Only)
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       className={`rh-app min-h-screen flex flex-col items-center justify-center sm:py-6 font-sans antialiased transition-colors duration-300 ${ui.page}`}
     >
       <style>{MOTION_CSS}</style>
